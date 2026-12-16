@@ -44,9 +44,9 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <a href="#inicio" aria-label="LOIA servizo de axuda no fogar" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="img/logo-loia.png" alt="LOIA" style="height:32px;width:auto;display:block"><span style="font-size:13px;line-height:1.15;color:#57595B;font-weight:700;border-left:2px solid #3AB7B1;padding-left:10px">servizo de axuda<br>no fogar</span></a>
 <nav class="dnav" aria-label="Menú" style="display:flex;gap:4px;font-weight:700;font-size:15px">
 <a href="#dia" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav1}}</a>
-<a href="#familia" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav2}}</a>
+<a href="#como" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav2}}</a>
+<a href="#mar" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav4}}</a>
 <a href="#axudas" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav3}}</a>
-<a href="#mar" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">Mar Ramos</a>
 </nav>
 <div style="display:flex;gap:8px;align-items:center">
 <div role="group" aria-label="Idioma" style="display:flex;background:#F2FBF6;border-radius:99px;padding:3px;font-size:16px">
@@ -89,7 +89,7 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 </svg>
 <div class="chipw" style="position:absolute;z-index:5;left:22%;top:20%;transform:translate(-50%,-50%);white-space:nowrap"><a href="#dia" onClick="{{goF1}}" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#ffffffe6;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C22;font-size:16px;font-weight:800;color:#17605C"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f1}} →</a></div>
 <div class="chipw" style="position:absolute;z-index:5;left:76%;top:44%;transform:translate(-50%,-50%);white-space:nowrap"><a href="#dia" onClick="{{goF2}}" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#ffffffe6;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C22;font-size:16px;font-weight:800;color:#17605C"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f2}} →</a></div>
-<div class="chipw" style="position:absolute;z-index:5;left:32%;top:88%;transform:translate(-50%,-50%);white-space:nowrap"><a href="#axudas" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#17605C;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C33;font-size:16px;font-weight:800;color:#fff"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f3}} →</a></div>
+<div class="chipw" style="position:absolute;z-index:5;left:32%;top:88%;transform:translate(-50%,-50%);white-space:nowrap"><a href="#dia" onClick="{{goF3}}" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#17605C;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C33;font-size:16px;font-weight:800;color:#fff"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f3}} →</a></div>
 </div>
 </div>
 </div>
@@ -104,7 +104,7 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <section aria-label="{{t.qaK}}" style="padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px) 0">
 <div style="max-width:1100px;margin:0 auto">
 <div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em;margin-bottom:14px">{{t.qaK}}</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px"><a href="#dia" class="qa rv" style="--d:0ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa0}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#axudas" class="qa rv" style="--d:90ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z M8 7V5h8v2 M9 13h6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa1}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#mar" class="qa rv" style="--d:180ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa2}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#falar" class="qa rv" style="--d:270ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa3}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px"><a href="#dia" class="qa rv" style="--d:0ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa0}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#como" class="qa rv" style="--d:70ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8 M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa1}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#mar" class="qa rv" style="--d:140ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c.8-3.6 3.6-6 7-6s6.2 2.4 7 6 M17 11a3 3 0 1 0 0-6 M18 15c2 .6 3.4 2.6 4 6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa2}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#coidar" class="qa rv" style="--d:210ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a2 2 0 0 1 4 0v4 M11 10V4a2 2 0 0 1 4 0v6 M15 9a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3 13a2 2 0 0 1 3.4-2L8 13"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa3}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#axudas" class="qa rv" style="--d:280ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z M8 7V5h8v2 M9 13h6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa4}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#falar" class="qa rv" style="--d:350ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;background:#17605C;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:#F4C152;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#17605C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa5}}</span><span class="qarr" aria-hidden="true" style="color:#F4C152;font-size:22px;font-weight:800">→</span></a></div>
 </div>
 </section>
 
@@ -161,7 +161,7 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 </div>
 </section>
 
-<section style="padding:0 clamp(18px,4vw,40px) clamp(64px,9vw,110px)">
+<section id="como" style="padding:0 clamp(18px,4vw,40px) clamp(64px,9vw,110px);scroll-margin-top:90px">
 <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px">
 <div class="rv">
 <div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.howK}}</div>
@@ -173,10 +173,59 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <sc-for list="{{t.steps}}" as="s" hint-placeholder-count="4">
 <li class="rv" style="position:relative;display:flex;gap:18px;padding:0 0 26px">
 <span class="se" style="flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #3AB7B1;display:flex;align-items:center;justify-content:center;font-size:20px;color:#17605C;position:relative">{{s.n}}</span>
-<div><div style="font-weight:800;font-size:19px">{{s.t}}</div><div style="color:#3d4a4a;font-size:16px">{{s.d}}</div></div>
+<div><div style="font-weight:800;font-size:20px">{{s.t}}</div><div style="color:#3d4a4a;font-size:18px;line-height:1.5">{{s.d}}</div></div>
 </li>
 </sc-for>
 </ol>
+</div>
+</section>
+
+<section id="mar" style="padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px);background:#fff;scroll-margin-top:70px">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div class="rv" style="position:relative;max-width:min(440px,78vw);width:100%;justify-self:center">
+<div style="position:relative;aspect-ratio:4/5">
+<div class="blob2" style="position:absolute;inset:-4% -6% 6% 8%;background:linear-gradient(150deg,#3AB7B1,#7fd3cc 60%,#bfe9e3);opacity:.85"></div>
+<div class="blob2" style="position:absolute;right:-4%;top:-2%;width:24%;aspect-ratio:1;background:#F4C152;opacity:.6"></div>
+<div style="position:absolute;inset:0;overflow:hidden;border-radius:46% 54% 42% 58% / 38% 40% 60% 62%;box-shadow:0 24px 60px #17605C33;border:6px solid #fff"><img src="img/mar-ramos.jpg" alt="{{t.marAlt}}" style="width:100%;height:100%;object-fit:cover;object-position:35% 6%;display:block"></div>
+</div></div>
+</div>
+<div class="rv">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.marK}}</div>
+<blockquote class="se" style="margin:10px 0 18px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-style:italic">{{t.marQ}}</blockquote>
+<p style="margin:0 0 6px;font-weight:800">Mar Ramos Fernández</p>
+<p style="margin:0 0 20px;color:#3d4a4a">{{t.marP}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{t.badges}}" as="b" hint-placeholder-count="3"><span style="background:#fff;border-radius:99px;padding:8px 14px;font-size:17px;font-weight:700;color:#17605C;border:1px solid #d7e6e3">{{b}}</span></sc-for>
+</div>
+<div style="margin-top:24px;background:#fff;border-radius:24px;padding:20px 22px;border:1px solid #d7e6e3;box-shadow:0 12px 30px #17605C12">
+<div style="font-weight:800;font-size:20px;color:#17605C;margin-bottom:10px">{{t.teamH}}</div>
+<sc-for list="{{t.team}}" as="m" hint-placeholder-count="3"><div style="display:flex;gap:12px;align-items:flex-start;margin-top:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:#e4f5f0;color:#17605C;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;margin-top:2px">✓</span><div><div style="font-weight:800;font-size:18px">{{m.h}}</div><div style="color:#3d4a4a;font-size:17px;line-height:1.5">{{m.d}}</div></div></div></sc-for>
+</div>
+<p class="se" style="margin:22px 0 0;font-size:16px;color:#3d4a4a"><b style="color:#b07a00">★★★★★</b> 5,0 · {{t.revN}} · <i>{{t.revQ}}</i></p>
+</div>
+</div>
+</section>
+
+<section id="coidar" style="font-family:'Nunito Sans',system-ui,sans-serif;font-size:19px;line-height:1.6;color:#1f2a2a;position:relative;overflow:hidden;padding:clamp(64px,9vw,110px) clamp(18px,4vw,40px);background:linear-gradient(180deg,#F2FBF6 0%,#e4f5f0 100%)">
+<div style="max-width:1000px;margin:0 auto">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:30px">
+<img class="rv" src="img/coidar3.jpg" alt="{{t.cqAlt}}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px 28px 28px 90px;box-shadow:0 24px 60px #17605C30;border:6px solid #fff">
+<div class="rv">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.cqK}}</div>
+<h2 class="se" style="font-size:clamp(34px,5vw,52px);font-weight:400;line-height:1.08;margin:10px 0 12px;color:#1f2a2a">{{t.cqH}}</h2>
+<p style="margin:0;color:#3d4a4a;font-size:20px">{{t.cqP}}</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:12px;margin-bottom:34px">
+<sc-for list="{{t.emo}}" as="e" hint-placeholder-count="6"><div class="rv" style="background:#fff;border-radius:22px;padding:16px 18px;border:1px solid #d7e6e3;box-shadow:0 10px 26px #17605C10"><div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#17605C"><span style="width:12px;height:12px;border-radius:50%;background:#3AB7B1;display:inline-block"></span>{{e.h}}</div><p style="margin:6px 0 0;color:#3d4a4a;font-size:18px;line-height:1.5">{{e.d}}</p></div></sc-for>
+</div>
+<div class="rv" style="background:linear-gradient(160deg,#17605C,#1f7a72);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px)">
+<h3 class="se" style="font-size:clamp(28px,4vw,38px);font-weight:400;line-height:1.15;margin:0 0 20px;color:#fff">{{t.ofH}}</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 26px">
+<sc-for list="{{t.of}}" as="o" hint-placeholder-count="4"><div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#F4C152;color:#1f2a2a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-top:2px">✓</span><div><div style="font-weight:800;font-size:20px">{{o.h}}</div><div style="color:#d4efeb;font-size:18px;line-height:1.5">{{o.d}}</div></div></div></sc-for>
+</div>
+<a href="#falar" class="chip" style="display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:15px 24px;font-weight:800;font-size:17px">{{t.ofBtn}} →</a>
+</div>
 </div>
 </section>
 
@@ -225,50 +274,9 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 </div>
 </section>
 
-<section id="mar" style="padding:0 clamp(18px,4vw,40px) clamp(64px,9vw,120px)">
-<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
-<div class="rv" style="position:relative;max-width:min(440px,78vw);width:100%;justify-self:center">
-<div style="position:relative;aspect-ratio:4/5">
-<div class="blob2" style="position:absolute;inset:-4% -6% 6% 8%;background:linear-gradient(150deg,#3AB7B1,#7fd3cc 60%,#bfe9e3);opacity:.85"></div>
-<div class="blob2" style="position:absolute;right:-4%;top:-2%;width:24%;aspect-ratio:1;background:#F4C152;opacity:.6"></div>
-<div style="position:absolute;inset:0;overflow:hidden;border-radius:46% 54% 42% 58% / 38% 40% 60% 62%;box-shadow:0 24px 60px #17605C33;border:6px solid #fff"><img src="img/mar-ramos.jpg" alt="{{t.marAlt}}" style="width:100%;height:100%;object-fit:cover;object-position:35% 6%;display:block"></div>
-</div></div>
-</div>
-<div class="rv">
-<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.marK}}</div>
-<blockquote class="se" style="margin:10px 0 18px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-style:italic">{{t.marQ}}</blockquote>
-<p style="margin:0 0 6px;font-weight:800">Mar Ramos Fernández</p>
-<p style="margin:0 0 20px;color:#3d4a4a">{{t.marP}}</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<sc-for list="{{t.badges}}" as="b" hint-placeholder-count="3"><span style="background:#fff;border-radius:99px;padding:8px 14px;font-size:17px;font-weight:700;color:#17605C;border:1px solid #d7e6e3">{{b}}</span></sc-for>
-</div>
-<p class="se" style="margin:22px 0 0;font-size:16px;color:#3d4a4a"><b style="color:#b07a00">★★★★★</b> 5,0 · {{t.revN}} · <i>{{t.revQ}}</i></p>
-</div>
-</div>
-</section>
 
-<section id="coidar" style="font-family:'Nunito Sans',system-ui,sans-serif;font-size:19px;line-height:1.6;color:#1f2a2a;position:relative;overflow:hidden;padding:clamp(64px,9vw,110px) clamp(18px,4vw,40px);background:linear-gradient(180deg,#F2FBF6 0%,#e4f5f0 100%)">
-<div style="max-width:1000px;margin:0 auto">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,44px);align-items:center;margin-bottom:30px">
-<img class="rv" src="img/coidar3.jpg" alt="{{t.cqAlt}}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px 28px 28px 90px;box-shadow:0 24px 60px #17605C30;border:6px solid #fff">
-<div class="rv">
-<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.cqK}}</div>
-<h2 class="se" style="font-size:clamp(34px,5vw,52px);font-weight:400;line-height:1.08;margin:10px 0 12px;color:#1f2a2a">{{t.cqH}}</h2>
-<p style="margin:0;color:#3d4a4a;font-size:20px">{{t.cqP}}</p>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:12px;margin-bottom:34px">
-<sc-for list="{{t.emo}}" as="e" hint-placeholder-count="6"><div class="rv" style="background:#fff;border-radius:22px;padding:16px 18px;border:1px solid #d7e6e3;box-shadow:0 10px 26px #17605C10"><div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#17605C"><span style="width:12px;height:12px;border-radius:50%;background:#3AB7B1;display:inline-block"></span>{{e.h}}</div><p style="margin:6px 0 0;color:#3d4a4a;font-size:18px;line-height:1.5">{{e.d}}</p></div></sc-for>
-</div>
-<div class="rv" style="background:linear-gradient(160deg,#17605C,#1f7a72);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px)">
-<h3 class="se" style="font-size:clamp(28px,4vw,38px);font-weight:400;line-height:1.15;margin:0 0 20px;color:#fff">{{t.ofH}}</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 26px">
-<sc-for list="{{t.of}}" as="o" hint-placeholder-count="4"><div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#F4C152;color:#1f2a2a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-top:2px">✓</span><div><div style="font-weight:800;font-size:20px">{{o.h}}</div><div style="color:#d4efeb;font-size:18px;line-height:1.5">{{o.d}}</div></div></div></sc-for>
-</div>
-<a href="#falar" class="chip" style="display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:15px 24px;font-weight:800;font-size:17px">{{t.ofBtn}} →</a>
-</div>
-</div>
-</section>
+
+
 
 <section id="falar" style="position:relative;overflow:hidden;padding:clamp(64px,9vw,110px) clamp(14px,4vw,40px);background:linear-gradient(160deg,#0f3f45 0%,#17605C 60%,#1f7a72 100%)">
 <div aria-hidden="true" class="blob" style="position:absolute;width:min(60vmax,800px);height:min(60vmax,800px);left:-20%;bottom:-30%;background:radial-gradient(circle,#3AB7B155,#3AB7B100 70%)"></div>
@@ -365,54 +373,54 @@ window.__dcStart=function(C,props){comp=new C(props);render();};
 
 
 const L={
-gl:{nav1:'O día',nav2:'Móbil',nav3:'Axudas',cta:'Pedir visita',visit:'Pedir visita',call:'Chamar',brand:'LOIA servizo de axuda no fogar',
+gl:{nav1:'Servizos',nav2:'Como traballamos',nav3:'Axudas',nav4:'Quen somos',cta:'Pedir visita',visit:'Pedir visita',call:'Chamar',brand:'LOIA servizo de axuda no fogar',
 kicker:'Axuda no fogar en Santiago de Compostela',h1a:'Escoitamos cada caso.',h1b:'Coidamos á túa medida.',
 sub:'Trato próximo e un coidado que se adapta ás necesidades de cada persoa. Mar Ramos escoita a túa familia e organiza a axuda contigo.',
-f1:'Coidado persoal',f2:'Limpeza e comidas',f3:'Libranza SAF tramitada',tickL:'Por que LOIA',
+f1:'Coidado persoal',f2:'Limpeza e comidas',f3:'Trámites e pedidos en liña',tickL:'Por que LOIA',
 tick:['Trato próximo','Escoitamos cada caso','Coidado á medida','Maiores e persoas dependentes','Limpeza e comidas','Unha persoa de referencia','Traballadora social á fronte','Libranza SAF tramitada','Reserva en liña','En galego e castelán'],
-dayK:'O TEU DÍA, COIDADO',dayH:'Cada persoa é distinta. Que necesita o teu familiar?',
-mo:['Mañá','Tarde','Casa e comidas','Respiro'],
-ms:[{h:'Pola mañá',t:'Erguerse con axuda',d:'Aseo, vestirse, almorzo e a medicación á súa hora. Sempre que se poida, coa mesma coidadora.'},
-{h:'Pola tarde',t:'Compañía e paseo',d:'Paseos, recados, citas médicas e un rato de conversa. Tamén axuda co móbil e as videochamadas.'},
-{h:'Segundo o que precise cada persoa',t:'Limpeza, tarefas do fogar e comidas',d:'Limpamos e ordenamos a casa, coidamos da roupa, facemos a compra e preparamos a comida, adaptada a cada persoa.'},
+dayK:'SERVIZOS',dayH:'Cada persoa é distinta. Que necesita o teu familiar?',
+mo:['Coidado persoal','Fogar','Xestións e trámites','Respiro'],
+ms:[{h:'Na túa casa, cada día',t:'Coidado e atención persoal',d:'Axudamos nas actividades do día a día e nas necesidades básicas: aseo, vestirse, comidas e medicación.'},
+{h:'A casa en orde',t:'Atención e tarefas domésticas',d:'Mantemos a orde e a limpeza da vivenda, coidamos da roupa e preparamos a comida.'},
+{h:'Tamén no dixital',t:'Xestións e asistencia técnica',d:'Acompañamento a citas médicas e recados. Axuda co teléfono, os electrodomésticos, os trámites e os pedidos en liña.'},
 {h:'Unhas horas ou uns días',t:'Tempo para ti',d:'Cubrimos á persoa que coida cada día para que poida descansar sen preocupacións.'}],
-howK:'COMO COMEZAMOS',howH:'Primeiro escoitamos. Despois coidamos.',howP:'Antes de propor nada, coñecemos a túa familia. Desde a primeira chamada falas con Mar Ramos.',
-steps:[{n:'1',t:'Chamas ou escribes',d:'Cóntasnos que pasa. Sen compromiso.'},{n:'2',t:'Visita na casa',d:'Mar Ramos coñece ao teu familiar e valora que precisa.'},{n:'3',t:'Plan a medida',d:'Horarios, tarefas e coidadora axeitada.'},{n:'4',t:'Seguimento',d:'Revisamos o plan e respondemos sempre que nos necesites.'}],
+howK:'COMO TRABALLAMOS',howH:'Primeiro escoitamos. Despois coidamos.',howP:'Antes de propor nada, coñecemos a túa familia. Desde a primeira chamada falas con Mar Ramos.',
+steps:[{n:'1',t:'Escoitamos o teu caso',d:'Chamas ou escribes e cóntasnos que pasa.'},{n:'2',t:'Valoración na casa',d:'Mar Ramos coñece ao teu familiar e valora que precisa.'},{n:'3',t:'Plan á medida',d:'Horarios, tarefas e a persoa axeitada para cada caso.'},{n:'4',t:'Seguimento',d:'Revisamos o plan e estamos aí sempre que nos necesites.'}],
 cqK:'COIDAR A QUEN COIDA',cqAlt:'Unha muller maior sorrí nunha videochamada coa tableta',cqH:'Para que viva mellor, e ti tamén.',cqP:'Coidar dun ser querido remove moitas emocións. É normal sentilas, e non tes que levalo só.',emo:[{h:'Soidade',d:'Coidar quita tempo para ti e para os teus.'},{h:'Tristeza',d:'Ver enfermar a quen queres doe.'},{h:'Culpa',d:'A sensación de que nunca é suficiente.'},{h:'Medo',d:'A preocupación polo que virá.'},{h:'Enfado',d:'O cansazo e a tensión tamén pesan.'},{h:'Coidarte ti',d:'Pedir axuda e poñer límites tamén é coidar.'}],ofH:'O que facemos pola túa familia',of:[{h:'Tranquilidade',d:'Sabes que o teu familiar está ben atendido e acompañado.'},{h:'Menos carga',d:'Compartimos contigo o peso do coidado, o físico e o emocional.'},{h:'Orientación',d:'Consellos para cada situación e axuda cos recursos.'},{h:'A túa vida segue',d:'Mantés a túa rutina mentres coidamos de quen queres.'}],ofBtn:'Fala con Mar Ramos',prop:'Proposta',famH:'Todo máis doado desde o móbil',famP:'Sen instalar nada. Co que xa usas cada día.',dg0:'Pide unha visita para coñecernos.',dg1:'Escríbenos por WhatsApp e respóndeche unha persoa.',dg2:'As facturas chéganche ao correo.',dg3:'Axudámosche cos papeis da libranza.',
 bm:'Mañá',bt:'Tarde',libK:'AXUDAS PÚBLICAS',libH:'Podes pagar o servizo coa libranza?',libP:'Coa libranza vinculada ao SAF, a Xunta paga parte do servizo. Estes son os pasos, e nós acompañámoste en todos.',libSteps:[{i:'1',t:'Grao de dependencia',d:'A Xunta valora a situación da persoa.'},{i:'2',t:'PIA con libranza SAF',d:'O plan de atención inclúe a axuda para o servizo.'},{i:'3',t:'LOIA coida na casa',d:'Tramitámolo contigo e comezamos.'}],libBtn:'Compróbao en 1 minuto',
 q1:'Tes recoñecido un grao de dependencia?',q2:'Xa tes o teu PIA (plan de atención)?',yes:'Si',no:'Non',
 r0:'Responde ás dúas preguntas para ver o resultado.',r1h:'Pinta ben.',r1:'Seguramente podes usar a libranza. Os papeis facémolos contigo.',r2h:'Imos ben.',r2:'Falta o plan de atención. Axudámosche a pedilo.',r3h:'Ningún problema.',r3:'Axudámosche coa dependencia e, mentres tanto, xa podemos empezar a coidar.',
 
-marK:'QUEN ESTÁ DETRÁS',marQ:'«Escoitar cada caso é o primeiro paso para coidar ben.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de exemplo · aquí irá Mar Ramos',
+marK:'QUEN SOMOS',marQ:'«Escoitar cada caso é o primeiro paso para coidar ben.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de exemplo · aquí irá Mar Ramos',
 marP:'Ola, son Mar Ramos, traballadora social e fundadora de LOIA. Teño unha ampla experiencia coordinando o servizo de axuda no fogar. Escoito cada caso e organizo o coidado á medida de cada persoa, para que poida seguir na súa casa, tranquila e ben acompañada.',
 badges:['Traballadora social','Entrevista en El Correo Gallego, 2025','Galego e castelán'],revN:'valoración en Google',revQ:'«Encantadísima co servizo. Gracias Mar» (Mi.La.)',info:'Pide información',
-ctH:'Cóntanos o teu caso',ctP:'Escríbenos como farías nun WhatsApp. Mar Ramos le cada mensaxe. Atendemos de luns a venres, de 9:00 a 14:00 e de 16:00 a 18:00.',qaK:'QUE BUSCAS?',qa0:'Ver os coidados',qa1:'Axudas e libranza SAF',qa2:'Coñecer a Mar Ramos',qa3:'Escribir a Mar Ramos',waOpen:'Abrir WhatsApp',today:'Hoxe',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'Grazas. Léoo e respóndoche por WhatsApp.',st1:'en liña',st2:'escribindo…',waIntro:'Ola Mar! Escríbovos desde a web de LOIA.',chat:[{q:'Ola, son Mar Ramos. En que podo axudarte?',o:['Coidado dunha persoa maior','Limpeza e comidas','Outra cousa']},{q:'Para quen é a axuda?',o:['Meu pai ou miña nai','Para min','Outra persoa']},{q:'Cando prefires que falemos?',o:['Pola mañá','Ao mediodía','Pola tarde']}],online:'Respondemos por WhatsApp',
+ctH:'Cóntanos o teu caso',ctP:'Escríbenos como farías nun WhatsApp. Mar Ramos le cada mensaxe. Atendemos de luns a venres, de 9:00 a 14:00 e de 16:00 a 18:00.',qaK:'QUE BUSCAS?',qa0:'Os nosos servizos',qa1:'Como traballamos',qa2:'Quen somos',qa3:'Coidar a quen coida',qa4:'Axudas e libranza SAF',qa5:'Escribir a Mar Ramos',teamH:'Un equipo que traballa contigo',team:[{h:'Traballadora social á fronte',d:'Mar Ramos valora cada caso e coordina o equipo.'},{h:'Profesionais escollidas para cada familia',d:'Seleccionamos a persoa axeitada segundo as necesidades de cada caso.'},{h:'Plans de traballo e seguimento',d:'Organizamos o coidado e revisámolo para que todo funcione.'}],waOpen:'Abrir WhatsApp',today:'Hoxe',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'Grazas. Léoo e respóndoche por WhatsApp.',st1:'en liña',st2:'escribindo…',waIntro:'Ola Mar! Escríbovos desde a web de LOIA.',chat:[{q:'Ola, son Mar Ramos. En que podo axudarte?',o:['Coidado dunha persoa maior','Limpeza e comidas','Outra cousa']},{q:'Para quen é a axuda?',o:['Meu pai ou miña nai','Para min','Outra persoa']},{q:'Cando prefires que falemos?',o:['Pola mañá','Ao mediodía','Pola tarde']}],online:'Respondemos por WhatsApp',
 c1:'Ola! Son Mar Ramos. Para quen buscas axuda?',who:['Meu pai ou miña nai','Para min','Outra persoa'],
 c2:'Grazas. Cando che vén mellor que te chamemos?',when:['Pola mañá','Ao mediodía','Pola tarde'],
 c3:'Moi ben. Mándamo por WhatsApp e seguimos falando por alí.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'Feito! Chamámoste axiña.',again:'Comezar de novo',
 priceK:'Prezo e zona',price:'Prezo: a consultar',zone:'Santiago de Compostela e arredores',hours:'Atención: luns a venres, de 9:00 a 14:00 e de 16:00 a 18:00',legal:'Aviso legal · Privacidade · Cookies · Accesibilidade',seo:'Así te atoparán en Google →'},
-es:{nav1:'El día',nav2:'Móvil',nav3:'Ayudas',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA servizo de axuda no fogar',
+es:{nav1:'Servicios',nav2:'Cómo trabajamos',nav3:'Ayudas',nav4:'Quiénes somos',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA servizo de axuda no fogar',
 kicker:'Ayuda a domicilio en Santiago de Compostela',h1a:'Escuchamos cada caso.',h1b:'Cuidamos a tu medida.',
 sub:'Trato cercano y un cuidado que se adapta a las necesidades de cada persona. Mar Ramos escucha a tu familia y organiza la ayuda contigo.',
-f1:'Cuidado personal',f2:'Limpieza y comidas',f3:'Libranza SAF tramitada',tickL:'Por qué LOIA',
+f1:'Cuidado personal',f2:'Limpieza y comidas',f3:'Trámites y pedidos online',tickL:'Por qué LOIA',
 tick:['Trato cercano','Escuchamos cada caso','Cuidado a medida','Mayores y personas dependientes','Limpieza y comidas','Una persona de referencia','Trabajadora social al frente','Libranza SAF tramitada','Reserva online','En gallego y castellano'],
-dayK:'TU DÍA, CUIDADO',dayH:'Cada persona es distinta. ¿Qué necesita tu familiar?',
-mo:['Mañana','Tarde','Casa y comidas','Respiro'],
-ms:[{h:'Por la mañana',t:'Levantarse con ayuda',d:'Aseo, vestirse, desayuno y la medicación a su hora. Siempre que se pueda, con la misma cuidadora.'},
-{h:'Por la tarde',t:'Compañía y paseo',d:'Paseos, recados, citas médicas y un rato de charla. También ayuda con el móvil y las videollamadas.'},
-{h:'Según lo que necesite cada persona',t:'Limpieza, tareas del hogar y comidas',d:'Limpiamos y ordenamos la casa, cuidamos de la ropa, hacemos la compra y preparamos la comida, adaptada a cada persona.'},
+dayK:'SERVICIOS',dayH:'Cada persona es distinta. ¿Qué necesita tu familiar?',
+mo:['Cuidado personal','Hogar','Gestiones y trámites','Respiro'],
+ms:[{h:'En tu casa, cada día',t:'Cuidado y atención personal',d:'Ayudamos en las actividades del día a día y en las necesidades básicas: aseo, vestirse, comidas y medicación.'},
+{h:'La casa en orden',t:'Atención y tareas domésticas',d:'Mantenemos el orden y la limpieza de la vivienda, cuidamos de la ropa y preparamos la comida.'},
+{h:'También en lo digital',t:'Gestiones y asistencia técnica',d:'Acompañamiento a citas médicas y recados. Ayuda con el teléfono, los electrodomésticos, los trámites y los pedidos online.'},
 {h:'Unas horas o unos días',t:'Tiempo para ti',d:'Cubrimos a quien cuida cada día para que pueda descansar sin preocupaciones.'}],
-howK:'CÓMO EMPEZAMOS',howH:'Primero escuchamos. Después cuidamos.',howP:'Antes de proponer nada, conocemos a tu familia. Desde la primera llamada hablas con Mar Ramos.',
-steps:[{n:'1',t:'Llamas o escribes',d:'Nos cuentas qué pasa. Sin compromiso.'},{n:'2',t:'Visita en casa',d:'Mar Ramos conoce a tu familiar y valora qué necesita.'},{n:'3',t:'Plan a medida',d:'Horarios, tareas y la cuidadora adecuada.'},{n:'4',t:'Seguimiento',d:'Revisamos el plan y respondemos siempre que nos necesites.'}],
+howK:'CÓMO TRABAJAMOS',howH:'Primero escuchamos. Después cuidamos.',howP:'Antes de proponer nada, conocemos a tu familia. Desde la primera llamada hablas con Mar Ramos.',
+steps:[{n:'1',t:'Escuchamos tu caso',d:'Llamas o escribes y nos cuentas qué pasa.'},{n:'2',t:'Valoración en casa',d:'Mar Ramos conoce a tu familiar y valora qué necesita.'},{n:'3',t:'Plan a medida',d:'Horarios, tareas y la persona adecuada para cada caso.'},{n:'4',t:'Seguimiento',d:'Revisamos el plan y estamos ahí siempre que nos necesites.'}],
 cqK:'CUIDAR A QUIEN CUIDA',cqAlt:'Una mujer mayor sonríe en una videollamada con la tableta',cqH:'Para que viva mejor, y tú también.',cqP:'Cuidar de un ser querido remueve muchas emociones. Es normal sentirlas, y no tienes que llevarlo solo.',emo:[{h:'Soledad',d:'Cuidar quita tiempo para ti y para los tuyos.'},{h:'Tristeza',d:'Ver enfermar a quien quieres duele.'},{h:'Culpa',d:'La sensación de que nunca es suficiente.'},{h:'Miedo',d:'La preocupación por lo que vendrá.'},{h:'Enfado',d:'El cansancio y la tensión también pesan.'},{h:'Cuidarte tú',d:'Pedir ayuda y poner límites también es cuidar.'}],ofH:'Lo que hacemos por tu familia',of:[{h:'Tranquilidad',d:'Sabes que tu familiar está bien atendido y acompañado.'},{h:'Menos carga',d:'Compartimos contigo el peso del cuidado, el físico y el emocional.'},{h:'Orientación',d:'Consejos para cada situación y ayuda con los recursos.'},{h:'Tu vida sigue',d:'Mantienes tu rutina mientras cuidamos de quien quieres.'}],ofBtn:'Habla con Mar Ramos',prop:'Propuesta',famH:'Todo más fácil desde el móvil',famP:'Sin instalar nada. Con lo que ya usas cada día.',dg0:'Pide una visita para conocernos.',dg1:'Escríbenos por WhatsApp y te responde una persona.',dg2:'Las facturas te llegan al correo.',dg3:'Te ayudamos con los papeles de la libranza.',
 bm:'Mañana',bt:'Tarde',libK:'AYUDAS PÚBLICAS',libH:'¿Puedes pagar el servicio con la libranza?',libP:'Con la libranza vinculada al SAF, la Xunta paga parte del servicio. Estos son los pasos, y te acompañamos en todos.',libSteps:[{i:'1',t:'Grado de dependencia',d:'La Xunta valora la situación de la persona.'},{i:'2',t:'PIA con libranza SAF',d:'El plan de atención incluye la ayuda para el servicio.'},{i:'3',t:'LOIA cuida en casa',d:'Lo tramitamos contigo y empezamos.'}],libBtn:'Compruébalo en 1 minuto',
 q1:'¿Tienes reconocido un grado de dependencia?',q2:'¿Ya tienes tu PIA (plan de atención)?',yes:'Sí',no:'No',
 r0:'Responde a las dos preguntas para ver el resultado.',r1h:'Pinta bien.',r1:'Seguramente puedes usar la libranza. Los papeles los hacemos contigo.',r2h:'Vamos bien.',r2:'Falta el plan de atención. Te ayudamos a pedirlo.',r3h:'Ningún problema.',r3:'Te ayudamos con la dependencia y, mientras tanto, ya podemos empezar a cuidar.',
 
-marK:'QUIÉN ESTÁ DETRÁS',marQ:'«Escuchar cada caso es el primer paso para cuidar bien.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de ejemplo · aquí irá Mar Ramos',
+marK:'QUIÉNES SOMOS',marQ:'«Escuchar cada caso es el primer paso para cuidar bien.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de ejemplo · aquí irá Mar Ramos',
 marP:'Hola, soy Mar Ramos, trabajadora social y fundadora de LOIA. Tengo una amplia experiencia coordinando el servicio de ayuda a domicilio. Escucho cada caso y organizo el cuidado a la medida de cada persona, para que pueda seguir en su casa, tranquila y bien acompañada.',
 badges:['Trabajadora social','Entrevista en El Correo Gallego, 2025','Gallego y castellano'],revN:'valoración en Google',revQ:'«Encantadísima co servizo. Gracias Mar» (Mi.La.)',info:'Pide información',
-ctH:'Cuéntanos tu caso',ctP:'Escríbenos como harías en un WhatsApp. Mar Ramos lee cada mensaje. Atendemos de lunes a viernes, de 9:00 a 14:00 y de 16:00 a 18:00.',qaK:'¿QUÉ BUSCAS?',qa0:'Ver los cuidados',qa1:'Ayudas y libranza SAF',qa2:'Conocer a Mar Ramos',qa3:'Escribir a Mar Ramos',waOpen:'Abrir WhatsApp',today:'Hoy',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'Gracias. Lo leo y te respondo por WhatsApp.',st1:'en línea',st2:'escribiendo…',waIntro:'¡Hola Mar! Os escribo desde la web de LOIA.',chat:[{q:'Hola, soy Mar Ramos. ¿En qué puedo ayudarte?',o:['Cuidado de una persona mayor','Limpieza y comidas','Otra cosa']},{q:'¿Para quién es la ayuda?',o:['Mi padre o mi madre','Para mí','Otra persona']},{q:'¿Cuándo prefieres que hablemos?',o:['Por la mañana','A mediodía','Por la tarde']}],online:'Respondemos por WhatsApp',
+ctH:'Cuéntanos tu caso',ctP:'Escríbenos como harías en un WhatsApp. Mar Ramos lee cada mensaje. Atendemos de lunes a viernes, de 9:00 a 14:00 y de 16:00 a 18:00.',qaK:'¿QUÉ BUSCAS?',qa0:'Nuestros servicios',qa1:'Cómo trabajamos',qa2:'Quiénes somos',qa3:'Cuidar a quien cuida',qa4:'Ayudas y libranza SAF',qa5:'Escribir a Mar Ramos',teamH:'Un equipo que trabaja contigo',team:[{h:'Trabajadora social al frente',d:'Mar Ramos valora cada caso y coordina el equipo.'},{h:'Profesionales elegidas para cada familia',d:'Seleccionamos a la persona adecuada según las necesidades de cada caso.'},{h:'Planes de trabajo y seguimiento',d:'Organizamos el cuidado y lo revisamos para que todo funcione.'}],waOpen:'Abrir WhatsApp',today:'Hoy',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'Gracias. Lo leo y te respondo por WhatsApp.',st1:'en línea',st2:'escribiendo…',waIntro:'¡Hola Mar! Os escribo desde la web de LOIA.',chat:[{q:'Hola, soy Mar Ramos. ¿En qué puedo ayudarte?',o:['Cuidado de una persona mayor','Limpieza y comidas','Otra cosa']},{q:'¿Para quién es la ayuda?',o:['Mi padre o mi madre','Para mí','Otra persona']},{q:'¿Cuándo prefieres que hablemos?',o:['Por la mañana','A mediodía','Por la tarde']}],online:'Respondemos por WhatsApp',
 c1:'¡Hola! Soy Mar Ramos. ¿Para quién buscas ayuda?',who:['Mi padre o mi madre','Para mí','Otra persona'],
 c2:'Gracias. ¿Cuándo te viene mejor que te llamemos?',when:['Por la mañana','A mediodía','Por la tarde'],
 c3:'Muy bien. Mándamelo por WhatsApp y seguimos hablando por allí.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'¡Hecho! Te llamamos enseguida.',again:'Empezar de nuevo',
@@ -439,7 +447,7 @@ class Component extends DCLogic {
     v.typeMsg=(e)=>{this.msg=(e&&e.target&&e.target.value)||'';};
     v.sendMsg=()=>{const m=(this.msg||'').trim();if(!m)return;this.msg='';const inp=document.querySelector('#falar input[type=text]');if(inp)inp.value='';this.setState({free:s.free.concat([m]),typing:true});wait();};
     v.keyMsg=(e)=>{if(e&&e.key==='Enter'){e.preventDefault&&e.preventDefault();v.sendMsg();}};
-    v.goF1=()=>this.setState({m:0});v.goF2=()=>this.setState({m:2});v.reset=()=>this.setState({ans:[],free:[],typing:false});
+    v.goF1=()=>this.setState({m:0});v.goF2=()=>this.setState({m:1});v.goF3=()=>this.setState({m:2});v.reset=()=>this.setState({ans:[],free:[],typing:false});
     return v;
   }
 }
