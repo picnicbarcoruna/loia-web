@@ -119,7 +119,6 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <sc-if value="{{mo.1.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.1.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.1.l}}</button></sc-if><sc-if value="{{mo.1.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.1.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.1.l}}</button></sc-if>
 <sc-if value="{{mo.2.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.2.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.2.l}}</button></sc-if><sc-if value="{{mo.2.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.2.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.2.l}}</button></sc-if>
 <sc-if value="{{mo.3.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.3.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.3.l}}</button></sc-if><sc-if value="{{mo.3.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.3.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.3.l}}</button></sc-if>
-<sc-if value="{{mo.4.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.4.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.4.l}}</button></sc-if><sc-if value="{{mo.4.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.4.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.4.l}}</button></sc-if>
 </div>
 <div style="background:#ffffffcc;border:1px solid #fff;border-radius:32px;padding:clamp(22px,4vw,44px);box-shadow:0 20px 60px #17605C14;min-height:220px">
 <sc-if value="{{m0}}" hint-placeholder-val="{{true}}">
@@ -155,15 +154,6 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.3.h}}</div>
 <h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.3.t}}</h3>
 <p style="margin:0;color:#3d4a4a">{{t.ms.3.d}}</p>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{m4}}" hint-placeholder-val="{{false}}">
-<div class="pop" style="max-width:720px">
-<div>
-<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.4.h}}</div>
-<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.4.t}}</h3>
-<p style="margin:0;color:#3d4a4a">{{t.ms.4.d}}</p>
 </div>
 </div>
 </sc-if>
@@ -357,13 +347,12 @@ const L={
 gl:{nav1:'O día',nav2:'Móbil',nav3:'Axudas',cta:'Pedir visita',visit:'Pedir visita',call:'Chamar',brand:'LOIA servizo de axuda no fogar',
 kicker:'Axuda no fogar en Santiago de Compostela',h1a:'Escoitamos cada caso.',h1b:'Coidamos á túa medida.',
 sub:'Trato próximo e un coidado que se adapta ás necesidades de cada persoa. Mar Ramos escoita a túa familia e organiza a axuda contigo.',
-f1:'Coidado persoal',f2:'Acompañamento no hospital',f3:'Libranza SAF tramitada',tickL:'Por que LOIA',
-tick:['Trato próximo','Escoitamos cada caso','Coidado á medida','Maiores e persoas dependentes','Limpeza e comidas','Unha persoa de referencia','Traballadora social á fronte','Acompañamento no hospital','Libranza SAF tramitada','Reserva en liña','En galego e castelán'],
+f1:'Coidado persoal',f2:'Limpeza e comidas',f3:'Libranza SAF tramitada',tickL:'Por que LOIA',
+tick:['Trato próximo','Escoitamos cada caso','Coidado á medida','Maiores e persoas dependentes','Limpeza e comidas','Unha persoa de referencia','Traballadora social á fronte','Libranza SAF tramitada','Reserva en liña','En galego e castelán'],
 dayK:'O TEU DÍA, COIDADO',dayH:'Cada persoa é distinta. Que necesita o teu familiar?',
-mo:['Mañá','Tarde','Hospital','Casa e comidas','Respiro'],
+mo:['Mañá','Tarde','Casa e comidas','Respiro'],
 ms:[{h:'Pola mañá',t:'Erguerse con axuda',d:'Aseo, vestirse, almorzo e a medicación á súa hora. Sempre que se poida, coa mesma coidadora.'},
 {h:'Pola tarde',t:'Compañía e paseo',d:'Paseos, recados, citas médicas e un rato de conversa. Tamén axuda co móbil e as videochamadas.'},
-{h:'Durante o ingreso',t:'Acompañamento no hospital',d:'Estamos á beira da cama durante o ingreso e na volta á casa despois da alta.'},
 {h:'Segundo o que precise cada persoa',t:'Limpeza, tarefas do fogar e comidas',d:'Limpamos e ordenamos a casa, coidamos da roupa, facemos a compra e preparamos a comida, adaptada a cada persoa.'},
 {h:'Unhas horas ou uns días',t:'Tempo para ti',d:'Cubrimos á persoa que coida cada día para que poida descansar sen preocupacións.'}],
 howK:'COMO COMEZAMOS',howH:'Primeiro escoitamos. Despois coidamos.',howP:'Antes de propor nada, coñecemos a túa familia. Desde a primeira chamada falas con Mar Ramos.',
@@ -384,13 +373,12 @@ priceK:'Prezo e zona',price:'Desde [TARIFA] €/hora',zone:'Santiago de Composte
 es:{nav1:'El día',nav2:'Móvil',nav3:'Ayudas',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA servizo de axuda no fogar',
 kicker:'Ayuda a domicilio en Santiago de Compostela',h1a:'Escuchamos cada caso.',h1b:'Cuidamos a tu medida.',
 sub:'Trato cercano y un cuidado que se adapta a las necesidades de cada persona. Mar Ramos escucha a tu familia y organiza la ayuda contigo.',
-f1:'Cuidado personal',f2:'Acompañamiento en el hospital',f3:'Libranza SAF tramitada',tickL:'Por qué LOIA',
-tick:['Trato cercano','Escuchamos cada caso','Cuidado a medida','Mayores y personas dependientes','Limpieza y comidas','Una persona de referencia','Trabajadora social al frente','Acompañamiento en el hospital','Libranza SAF tramitada','Reserva online','En gallego y castellano'],
+f1:'Cuidado personal',f2:'Limpieza y comidas',f3:'Libranza SAF tramitada',tickL:'Por qué LOIA',
+tick:['Trato cercano','Escuchamos cada caso','Cuidado a medida','Mayores y personas dependientes','Limpieza y comidas','Una persona de referencia','Trabajadora social al frente','Libranza SAF tramitada','Reserva online','En gallego y castellano'],
 dayK:'TU DÍA, CUIDADO',dayH:'Cada persona es distinta. ¿Qué necesita tu familiar?',
-mo:['Mañana','Tarde','Hospital','Casa y comidas','Respiro'],
+mo:['Mañana','Tarde','Casa y comidas','Respiro'],
 ms:[{h:'Por la mañana',t:'Levantarse con ayuda',d:'Aseo, vestirse, desayuno y la medicación a su hora. Siempre que se pueda, con la misma cuidadora.'},
 {h:'Por la tarde',t:'Compañía y paseo',d:'Paseos, recados, citas médicas y un rato de charla. También ayuda con el móvil y las videollamadas.'},
-{h:'Durante el ingreso',t:'Acompañamiento en el hospital',d:'Estamos junto a la cama durante el ingreso y en la vuelta a casa tras el alta.'},
 {h:'Según lo que necesite cada persona',t:'Limpieza, tareas del hogar y comidas',d:'Limpiamos y ordenamos la casa, cuidamos de la ropa, hacemos la compra y preparamos la comida, adaptada a cada persona.'},
 {h:'Unas horas o unos días',t:'Tiempo para ti',d:'Cubrimos a quien cuida cada día para que pueda descansar sin preocupaciones.'}],
 howK:'CÓMO EMPEZAMOS',howH:'Primero escuchamos. Después cuidamos.',howP:'Antes de proponer nada, conocemos a tu familia. Desde la primera llamada hablas con Mar Ramos.',
@@ -415,7 +403,7 @@ class Component extends DCLogic {
     const v={t,isGl:lang==='gl',isEs:lang==='es',toGl:()=>this.setState({lang:'gl'}),toEs:()=>this.setState({lang:'es'}),
       tick2:t.tick.concat(t.tick),
       mo:t.mo.map((l,i)=>({l,on:s.m===i,off:s.m!==i,go:()=>this.setState({m:i})}))};
-    for(let i=0;i<5;i++) v['m'+i]=s.m===i;
+    for(let i=0;i<4;i++) v['m'+i]=s.m===i;
     const C=t.chat,ans=s.ans,n=ans.length;const d=new Date();v.now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
     const wait=()=>{setTimeout(()=>this.setState({typing:false}),900);};
     v.log=ans.map((k,i)=>({b:C[i].q,u:C[i].o[k]}));
