@@ -27,7 +27,7 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 .breathe{animation:breathe 8s ease-in-out infinite}.ring{animation:ring 4s ease-out infinite}
 .tick{animation:tick 40s linear infinite}.pop{animation:popin .5s cubic-bezier(.2,.7,.2,1)}
 .pl{stroke-dasharray:600;animation:pulse 3.5s ease-in-out infinite alternate}.fd{animation:feed .6s ease-out backwards}.dot{animation:dot 2s ease-in-out infinite}
-.chip{transition:transform .2s ease,background .2s ease}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.97)}
+.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.qa:hover{transform:translateY(-4px);box-shadow:0 18px 40px #17605C2e;border-color:#3AB7B1}.qa:hover .qarr{transform:translateX(4px)}.qarr{transition:transform .25s}.qa{animation:popin .6s ease-out backwards;animation-delay:var(--d)}.chip{transition:transform .2s ease,background .2s ease}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.97)}
 .band{transition:left .5s ease,width .5s ease}
 @supports (animation-timeline: view()){.rv{animation:popin linear both;animation-timeline:view();animation-range:entry 0% entry 35%}.draw{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 60%}@keyframes grow{from{transform:scaleY(0)}}}
 .dock{display:none}@media (max-width:760px){.fab{display:none !important}.dnav{display:none !important}.dock{display:grid !important}}
@@ -100,6 +100,13 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <sc-for list="{{tick2}}" as="x" hint-placeholder-count="12"><span style="display:inline-flex;align-items:center;gap:40px">{{x}}<span aria-hidden="true" style="color:#3AB7B1">●</span></span></sc-for>
 </div>
 </div>
+
+<section aria-label="{{t.qaK}}" style="padding:clamp(40px,6vw,72px) clamp(18px,4vw,40px) 0">
+<div style="max-width:1100px;margin:0 auto">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em;margin-bottom:14px">{{t.qaK}}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px"><a href="#dia" class="qa rv" style="--d:0ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa0}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#axudas" class="qa rv" style="--d:90ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z M8 7V5h8v2 M9 13h6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa1}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#mar" class="qa rv" style="--d:180ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa2}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a><a href="#falar" class="qa rv" style="--d:270ms;display:flex;align-items:center;gap:14px;text-decoration:none;color:#1f2a2a;background:#fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #17605C14;border:1px solid #d7e6e3"><span style="flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#3AB7B1,#17605C);display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span style="flex:1;font-weight:800;font-size:19px;line-height:1.25">{{t.qa3}}</span><span class="qarr" aria-hidden="true" style="color:#17605C;font-size:22px;font-weight:800">→</span></a></div>
+</div>
+</section>
 
 <section id="dia" style="padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px)">
 <div style="max-width:1100px;margin:0 auto">
@@ -263,31 +270,48 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 </div>
 </section>
 
-<section id="falar" style="position:relative;padding:clamp(64px,9vw,110px) clamp(18px,4vw,40px);background:linear-gradient(180deg,#F2FBF6,#e2f4f0)">
-<div style="max-width:720px;margin:0 auto">
-<div class="rv" style="text-align:center;margin-bottom:26px">
-<h2 class="se" style="font-size:clamp(34px,5vw,54px);font-weight:400;line-height:1.05;margin:0 0 10px">{{t.ctH}}</h2>
-<p style="margin:0;color:#3d4a4a">{{t.ctP}}</p>
+<section id="falar" style="position:relative;overflow:hidden;padding:clamp(64px,9vw,110px) clamp(14px,4vw,40px);background:linear-gradient(160deg,#0f3f45 0%,#17605C 60%,#1f7a72 100%)">
+<div aria-hidden="true" class="blob" style="position:absolute;width:min(60vmax,800px);height:min(60vmax,800px);left:-20%;bottom:-30%;background:radial-gradient(circle,#3AB7B155,#3AB7B100 70%)"></div>
+<div style="position:relative;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(28px,5vw,60px);align-items:center">
+<div class="rv" style="color:#fff">
+<span style="display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:99px;padding:7px 14px;font-size:16px;font-weight:800"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:#5fe39a;display:inline-block"></span>{{t.online}}</span>
+<h2 class="se" style="font-size:clamp(36px,5vw,56px);font-weight:400;line-height:1.05;margin:16px 0 12px;color:#fff">{{t.ctH}}</h2>
+<p style="margin:0 0 22px;color:#d4efeb;font-size:20px">{{t.ctP}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="https://wa.me/34611861189" class="chip" style="display:inline-flex;align-items:center;gap:10px;background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:15px 22px;font-weight:800">{{t.waOpen}} →</a>
+<a href="tel:+34611861189" class="chip" style="background:#ffffff1f;color:#fff;text-decoration:none;border-radius:99px;padding:15px 22px;font-weight:800">{{t.call}}</a>
 </div>
-<div style="background:#fff;border-radius:30px;padding:clamp(16px,3vw,26px);box-shadow:0 24px 70px #17605C1f;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef3f2"><span style="width:40px;height:40px;border-radius:50%;background:#3AB7B1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">MR</span><div style="line-height:1.2"><b>Mar Ramos · LOIA</b><div style="font-size:17px;color:#2f7d57;display:flex;align-items:center;gap:6px"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:#2fa36b;display:inline-block"></span>{{t.online}}</div></div></div>
-<sc-for list="{{log}}" as="x" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:10px"><div style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{x.b}}</div><div style="margin-left:auto;width:fit-content;max-width:85%;background:#17605C;color:#fff;border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:17px">{{x.u}}</div></div></sc-for>
-<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
-<div class="pop" style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{curQ}}</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.go}}" class="chip pop" style="border:1.5px solid #17605C;background:#fff;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{o.l}}</button></sc-for></div>
-</sc-if>
-<sc-if value="{{atPhone}}" hint-placeholder-val="{{false}}">
-<div class="pop" style="max-width:85%;width:fit-content;background:#d9f2e4;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px"><b>{{resH}}</b> {{resT}}</div>
-<div class="pop" style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{t.c3}}</div>
-<label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:17px">{{t.tel}}<input type="tel" autocomplete="tel" style="font:inherit;font-size:18px;padding:14px 16px;border:1px solid #9fb3b0;border-radius:14px"></label>
-<button type="button" onClick="{{send}}" class="chip" style="width:100%;background:#17605C;color:#fff;border:0;border-radius:99px;padding:16px;font-weight:800;font-size:18px">{{t.send}}</button>
-</sc-if>
-<sc-if value="{{sentV}}" hint-placeholder-val="{{false}}"><div class="pop" style="max-width:85%;width:fit-content;background:#d9f2e4;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{t.c4}}</div></sc-if>
-<sc-if value="{{started}}" hint-placeholder-val="{{false}}"><button onClick="{{reset}}" style="align-self:center;background:none;border:0;color:#17605C;font-weight:700;text-decoration:underline;font-size:16px">{{t.again}}</button></sc-if>
 </div>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
-<a href="tel:+34611861189" class="chip" style="background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:14px 22px;font-weight:800">{{t.call}}</a>
-<a href="https://wa.me/34611861189" class="chip" style="background:#fff;color:#17605C;text-decoration:none;border-radius:99px;padding:14px 22px;font-weight:800">WhatsApp</a>
+<div class="rv" style="justify-self:center;width:100%;max-width:440px">
+<div style="border-radius:34px;background:#0c2f33;padding:10px;box-shadow:0 40px 90px #00000055">
+<div style="border-radius:26px;overflow:hidden;background:#e7f1ee;display:flex;flex-direction:column;height:min(640px,78vh)">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:#17605C;color:#fff">
+<span style="position:relative;flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;background:#3AB7B1"><img src="img/mar-ramos.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.5);transform-origin:45% 20%"></span>
+<div style="line-height:1.2;flex:1"><b style="font-size:18px">Mar Ramos · LOIA</b><div style="font-size:14px;color:#c9ece6">{{status}}</div></div>
+<a href="tel:+34611861189" aria-label="{{t.call}}" style="color:#fff;text-decoration:none;font-size:22px">✆</a>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background-color:#e7f1ee;background-image:radial-gradient(#17605C14 1.2px,transparent 1.2px);background-size:18px 18px">
+<div style="align-self:center;background:#ffffffcc;border-radius:8px;padding:4px 10px;font-size:13px;color:#4a5a58;font-weight:700">{{t.today}}</div>
+<sc-for list="{{log}}" as="x" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:8px"><div style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{x.b}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}}</div></div><div style="align-self:flex-end;max-width:82%;background:#d6f5e3;border-radius:16px 4px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{x.u}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}} <span style="color:#3AB7B1;font-weight:800">✓✓</span></div></div></div></sc-for>
+<sc-for list="{{free}}" as="f" hint-placeholder-count="0"><div style="display:flex;flex-direction:column;gap:8px"><div class="pop" style="align-self:flex-end;max-width:82%;background:#d6f5e3;border-radius:16px 4px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{f.u}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}} <span style="color:#3AB7B1;font-weight:800">✓✓</span></div></div><div class="pop" style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{t.freeR}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}}</div></div></div></sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}"><div class="pop typ" style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a;padding:14px 16px"><span></span><span></span><span></span></div></sc-if>
+<sc-if value="{{showQ}}" hint-placeholder-val="{{true}}">
+<div class="pop" style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{curQ}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}}</div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.go}}" class="chip pop" style="border:0;background:#fff;color:#17605C;border-radius:99px;padding:11px 16px;font-weight:800;font-size:16px;box-shadow:0 2px 6px #17605C26">{{o.l}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{showEnd}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a"><b>{{resH}}</b> {{resT}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}}</div></div>
+<div class="pop" style="align-self:flex-start;max-width:82%;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px 6px;font-size:17px;box-shadow:0 1px 1px #0000001a">{{t.c3}}<div style="text-align:right;font-size:12px;color:#6b7b78;margin-top:2px">{{now}}</div></div>
+<a href="{{waLink}}" target="_blank" rel="noopener" class="chip pop" style="align-self:flex-end;display:inline-flex;align-items:center;gap:8px;background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{t.send}} →</a>
+</sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:10px;background:#f4f8f7;border-top:1px solid #d7e6e3">
+<input type="text" aria-label="{{t.ph}}" placeholder="{{t.ph}}" onInput="{{typeMsg}}" onKeyDown="{{keyMsg}}" style="flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 16px;border:1px solid #cfe0dc;border-radius:99px;background:#fff">
+<button type="button" onClick="{{sendMsg}}" aria-label="{{t.sendL}}" class="chip" style="flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#17605C;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center">➤</button>
+</div>
+</div>
+</div>
+<sc-if value="{{started}}" hint-placeholder-val="{{false}}"><div style="text-align:center;margin-top:12px"><button onClick="{{reset}}" style="background:none;border:0;color:#d4efeb;font-weight:700;text-decoration:underline;font-size:16px">{{t.again}}</button></div></sc-if>
 </div>
 </div>
 </section>
@@ -365,10 +389,10 @@ libNote:'[CONFIRMAR CON MAR RAMOS: requisitos e acreditación de LOIA]',
 marK:'QUEN ESTÁ DETRÁS',marQ:'«Escoitar cada caso é o primeiro paso para coidar ben.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de exemplo · aquí irá Mar Ramos',
 marP:'Traballadora social. Creou LOIA para ofrecer un trato próximo e un coidado adaptado a cada persoa, con nome e apelidos. [Texto para validar con Mar Ramos]',
 badges:['Traballadora social','Entrevista en El Correo Gallego, 2025','Galego e castelán'],revN:'valoración en Google',revQ:'[pegar o texto literal das recensións de Google]',info:'Pide información',
-ctH:'Cóntanos o teu caso',ctP:'Queremos escoitarte. Catro preguntas rápidas, como nun WhatsApp, e chamámoste nós.',chat:[{q:'Ola! Son Mar Ramos. Cóntame, que cada caso é distinto. Para comezar: a persoa que necesita axuda ten recoñecido un grao de dependencia?',o:['Si','Non','Non o sei']},{q:'E xa ten o PIA (plan de atención) coa libranza SAF?',o:['Si','Non','Estamos niso']},{q:'Grazas. Para quen buscas axuda?',o:['Meu pai ou miña nai','Para min','Outra persoa']},{q:'Cando che vén mellor que te chamemos?',o:['Pola mañá','Ao mediodía','Pola tarde']}],online:'Respondemos por WhatsApp',
+ctH:'Cóntanos o teu caso',ctP:'Escribe aquí como farías nun WhatsApp. Responde ás preguntas ou cóntao coas túas palabras: Mar Ramos le cada mensaxe.',qaK:'QUE BUSCAS?',qa0:'Ver os coidados',qa1:'Axudas e libranza SAF',qa2:'Coñecer a Mar Ramos',qa3:'Escribir a Mar Ramos',waOpen:'Abrir WhatsApp',today:'Hoxe',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'Grazas por contarnos! Mar Ramos responderache en persoa por WhatsApp. Podes seguir coas preguntas ou enviar xa a mensaxe.',st1:'en liña',st2:'escribindo…',waIntro:'Ola Mar! Escríbovos desde a web de LOIA.',chat:[{q:'Ola! Son Mar Ramos. Cóntame, que cada caso é distinto. Para comezar: a persoa que necesita axuda ten recoñecido un grao de dependencia?',o:['Si','Non','Non o sei']},{q:'E xa ten o PIA (plan de atención) coa libranza SAF?',o:['Si','Non','Estamos niso']},{q:'Grazas. Para quen buscas axuda?',o:['Meu pai ou miña nai','Para min','Outra persoa']},{q:'Cando che vén mellor que te chamemos?',o:['Pola mañá','Ao mediodía','Pola tarde']}],online:'Respondemos por WhatsApp',
 c1:'Ola! Son Mar Ramos. Para quen buscas axuda?',who:['Meu pai ou miña nai','Para min','Outra persoa'],
 c2:'Grazas. Cando che vén mellor que te chamemos?',when:['Pola mañá','Ao mediodía','Pola tarde'],
-c3:'Perfecto. Déixanos o teu teléfono:',tel:'Teléfono',send:'Quero que me chamedes',c4:'Feito! Chamámoste axiña. [Prazo: confirmar]',again:'Comezar de novo',
+c3:'Perfecto. Envíanos o resumo por WhatsApp e Mar Ramos contesta en persoa.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'Feito! Chamámoste axiña. [Prazo: confirmar]',again:'Comezar de novo',
 priceK:'Prezo e zona',price:'Desde [TARIFA] €/hora',zone:'Só no Concello de Santiago de Compostela',hours:'[HORARIO: CONFIRMAR]',legal:'Aviso legal · Privacidade · Cookies · Accesibilidade',seo:'Así te atoparán en Google →'},
 es:{nav1:'El día',nav2:'Móvil',nav3:'Ayudas',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA · Ayuda a domicilio',
 kicker:'Ayuda a domicilio en Santiago de Compostela',h1a:'Escuchamos cada caso.',h1b:'Cuidamos a tu medida.',
@@ -393,27 +417,34 @@ libNote:'[CONFIRMAR CON MAR RAMOS: requisitos y acreditación de LOIA]',
 marK:'QUIÉN ESTÁ DETRÁS',marQ:'«Escuchar cada caso es el primer paso para cuidar bien.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de ejemplo · aquí irá Mar Ramos',
 marP:'Trabajadora social. Creó LOIA para ofrecer un trato cercano y un cuidado adaptado a cada persona, con nombre y apellidos. [Texto para validar con Mar Ramos]',
 badges:['Trabajadora social','Entrevista en El Correo Gallego, 2025','Gallego y castellano'],revN:'valoración en Google',revQ:'[pegar el texto literal de las reseñas de Google]',info:'Pide información',
-ctH:'Cuéntanos tu caso',ctP:'Queremos escucharte. Cuatro preguntas rápidas, como en un WhatsApp, y te llamamos nosotras.',chat:[{q:'¡Hola! Soy Mar Ramos. Cuéntame, que cada caso es distinto. Para empezar: ¿la persona que necesita ayuda tiene reconocido un grado de dependencia?',o:['Sí','No','No lo sé']},{q:'¿Y ya tiene el PIA (plan de atención) con la libranza SAF?',o:['Sí','No','Estamos en ello']},{q:'Gracias. ¿Para quién buscas ayuda?',o:['Mi padre o mi madre','Para mí','Otra persona']},{q:'¿Cuándo te viene mejor que te llamemos?',o:['Por la mañana','A mediodía','Por la tarde']}],online:'Respondemos por WhatsApp',
+ctH:'Cuéntanos tu caso',ctP:'Escribe aquí como harías en un WhatsApp. Responde a las preguntas o cuéntalo con tus palabras: Mar Ramos lee cada mensaje.',qaK:'¿QUÉ BUSCAS?',qa0:'Ver los cuidados',qa1:'Ayudas y libranza SAF',qa2:'Conocer a Mar Ramos',qa3:'Escribir a Mar Ramos',waOpen:'Abrir WhatsApp',today:'Hoy',ph:'Escribe a Mar Ramos…',sendL:'Enviar',freeR:'¡Gracias por contárnoslo! Mar Ramos te responderá en persona por WhatsApp. Puedes seguir con las preguntas o enviar ya el mensaje.',st1:'en línea',st2:'escribiendo…',waIntro:'¡Hola Mar! Os escribo desde la web de LOIA.',chat:[{q:'¡Hola! Soy Mar Ramos. Cuéntame, que cada caso es distinto. Para empezar: ¿la persona que necesita ayuda tiene reconocido un grado de dependencia?',o:['Sí','No','No lo sé']},{q:'¿Y ya tiene el PIA (plan de atención) con la libranza SAF?',o:['Sí','No','Estamos en ello']},{q:'Gracias. ¿Para quién buscas ayuda?',o:['Mi padre o mi madre','Para mí','Otra persona']},{q:'¿Cuándo te viene mejor que te llamemos?',o:['Por la mañana','A mediodía','Por la tarde']}],online:'Respondemos por WhatsApp',
 c1:'¡Hola! Soy Mar Ramos. ¿Para quién buscas ayuda?',who:['Mi padre o mi madre','Para mí','Otra persona'],
 c2:'Gracias. ¿Cuándo te viene mejor que te llamemos?',when:['Por la mañana','A mediodía','Por la tarde'],
-c3:'Perfecto. Déjanos tu teléfono:',tel:'Teléfono',send:'Quiero que me llaméis',c4:'¡Hecho! Te llamamos enseguida. [Plazo: confirmar]',again:'Empezar de nuevo',
+c3:'Perfecto. Envíanos el resumen por WhatsApp y Mar Ramos contesta en persona.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'¡Hecho! Te llamamos enseguida. [Plazo: confirmar]',again:'Empezar de nuevo',
 priceK:'Precio y zona',price:'Desde [TARIFA] €/hora',zone:'Solo en el Concello de Santiago de Compostela',hours:'[HORARIO: CONFIRMAR]',legal:'Aviso legal · Privacidad · Cookies · Accesibilidad',seo:'Así te encontrarán en Google →'}};
 class Component extends DCLogic {
-  constructor(p){super(p);this.state={lang:null,m:0,ans:[],sent:false};}
+  constructor(p){super(p);this.state={lang:null,m:0,ans:[],free:[],typing:false};this.msg='';}
   renderVals(){
     const lang=this.state.lang||this.props.startLang||'gl';const t=L[lang];const s=this.state;
     const v={t,isGl:lang==='gl',isEs:lang==='es',toGl:()=>this.setState({lang:'gl'}),toEs:()=>this.setState({lang:'es'}),
       tick2:t.tick.concat(t.tick),
       mo:t.mo.map((l,i)=>({l,on:s.m===i,off:s.m!==i,go:()=>this.setState({m:i})}))};
     for(let i=0;i<6;i++) v['m'+i]=s.m===i;
-    const C=t.chat,ans=s.ans,n=ans.length;
+    const C=t.chat,ans=s.ans,n=ans.length;const d=new Date();v.now=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    const wait=()=>{setTimeout(()=>this.setState({typing:false}),900);};
     v.log=ans.map((k,i)=>({b:C[i].q,u:C[i].o[k]}));
-    v.asking=n<C.length;v.curQ=v.asking?C[n].q:'';
-    v.opts=v.asking?C[n].o.map((l,k)=>({l,go:()=>this.setState({ans:ans.concat([k])})})):[];
-    v.atPhone=n>=C.length&&!s.sent;v.sentV=s.sent;v.started=n>0;
+    v.free=s.free.map(u=>({u}));v.typing=s.typing;v.status=s.typing?t.st2:t.st1;
+    v.showQ=!s.typing&&n<C.length;v.curQ=n<C.length?C[n].q:'';
+    v.opts=v.showQ?C[n].o.map((l,k)=>({l,go:()=>{this.setState({ans:ans.concat([k]),typing:true});wait();}})):[];
+    v.showEnd=!s.typing&&n>=C.length;v.started=n>0||s.free.length>0;
     const r=n>=2?(ans[0]===0&&ans[1]===0?1:(ans[0]===0?2:3)):1;
     v.resH=t['r'+r+'h'];v.resT=t['r'+r];
-    v.send=()=>this.setState({sent:true});v.goF1=()=>this.setState({m:0});v.goF2=()=>this.setState({m:2});v.reset=()=>this.setState({ans:[],sent:false});
+    const lines=[t.waIntro].concat(ans.map((k,i)=>'• '+C[i].o[k])).concat(s.free);
+    v.waLink='https://wa.me/34611861189?text='+encodeURIComponent(lines.join('\n'));
+    v.typeMsg=(e)=>{this.msg=(e&&e.target&&e.target.value)||'';};
+    v.sendMsg=()=>{const m=(this.msg||'').trim();if(!m)return;this.msg='';const inp=document.querySelector('#falar input[type=text]');if(inp)inp.value='';this.setState({free:s.free.concat([m]),typing:true});wait();};
+    v.keyMsg=(e)=>{if(e&&e.key==='Enter'){e.preventDefault&&e.preventDefault();v.sendMsg();}};
+    v.goF1=()=>this.setState({m:0});v.goF2=()=>this.setState({m:2});v.reset=()=>this.setState({ans:[],free:[],typing:false});
     return v;
   }
 }
