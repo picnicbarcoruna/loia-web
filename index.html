@@ -7,9 +7,7 @@
 <title>LOIA servizo de axuda no fogar · Santiago de Compostela</title>
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/favicon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:hover{color:#0f4643}button{font:inherit;cursor:pointer}
 .se{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.015em}
@@ -327,7 +325,7 @@ body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:h
 <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px">
 <div><div style="font-weight:800;color:#fff;font-size:17px">{{t.brand}}</div><div>Rúa da República Checa, 40<br>15707 Santiago de Compostela<br><a href="tel:+34611861189" style="color:#F4C152">{{t.call}}</a> · <a href="mailto:info@loiasaf.com" style="color:#F4C152">info@loiasaf.com</a></div></div>
 <div><div style="font-weight:800;color:#fff">{{t.priceK}}</div><div>{{t.price}}<br>{{t.zone}}<br>{{t.hours}}</div></div>
-<div><div style="font-weight:800;color:#fff">LOIA</div><div>{{t.legal}}</div></div>
+<div><div style="font-weight:800;color:#fff">LOIA</div><div><a href="{{t.lgA}}" style="color:#cfe6e2">{{t.lgA1}}</a> · <a href="{{t.lgP}}" style="color:#cfe6e2">{{t.lgP1}}</a> · <a href="{{t.lgC}}" style="color:#cfe6e2">Cookies</a></div></div>
 </div>
 </footer>
 
@@ -398,7 +396,7 @@ ctH:'Cóntanos o teu caso',ctP:'Escríbenos como farías nun WhatsApp. Mar Ramos
 c1:'Ola! Son Mar Ramos. Para quen buscas axuda?',who:['Meu pai ou miña nai','Para min','Outra persoa'],
 c2:'Grazas. Cando che vén mellor que te chamemos?',when:['Pola mañá','Ao mediodía','Pola tarde'],
 c3:'Moi ben. Mándamo por WhatsApp e seguimos falando por alí.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'Feito! Chamámoste axiña.',again:'Comezar de novo',
-priceK:'Prezo e zona',price:'Prezo: a consultar',zone:'Santiago de Compostela e arredores',hours:'Atención: luns a venres, de 9:00 a 14:00 e de 16:00 a 18:00',legal:'Aviso legal · Privacidade · Cookies · Accesibilidade',seo:'Así te atoparán en Google →'},
+priceK:'Prezo e zona',price:'Prezo: a consultar',zone:'Santiago de Compostela e arredores',hours:'Atención: luns a venres, de 9:00 a 14:00 e de 16:00 a 18:00',lgA:'aviso-legal.html',lgA1:'Aviso legal',lgP:'privacidade.html',lgP1:'Privacidade',lgC:'cookies.html',seo:'Así te atoparán en Google →'},
 es:{nav1:'Servicios',nav2:'Cómo trabajamos',nav3:'Ayudas',nav4:'Quiénes somos',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA servizo de axuda no fogar',
 kicker:'Ayuda a domicilio en Santiago de Compostela',h1a:'Escuchamos cada caso.',h1b:'Cuidamos a tu medida.',
 sub:'Trato cercano y un cuidado que se adapta a las necesidades de cada persona. Mar Ramos escucha a tu familia y organiza la ayuda contigo.',
@@ -424,7 +422,7 @@ ctH:'Cuéntanos tu caso',ctP:'Escríbenos como harías en un WhatsApp. Mar Ramos
 c1:'¡Hola! Soy Mar Ramos. ¿Para quién buscas ayuda?',who:['Mi padre o mi madre','Para mí','Otra persona'],
 c2:'Gracias. ¿Cuándo te viene mejor que te llamemos?',when:['Por la mañana','A mediodía','Por la tarde'],
 c3:'Muy bien. Mándamelo por WhatsApp y seguimos hablando por allí.',tel:'Teléfono',send:'Enviar por WhatsApp',c4:'¡Hecho! Te llamamos enseguida.',again:'Empezar de nuevo',
-priceK:'Precio y zona',price:'Precio: a consultar',zone:'Santiago de Compostela y alrededores',hours:'Atención: lunes a viernes, de 9:00 a 14:00 y de 16:00 a 18:00',legal:'Aviso legal · Privacidad · Cookies · Accesibilidad',seo:'Así te encontrarán en Google →'}};
+priceK:'Precio y zona',price:'Precio: a consultar',zone:'Santiago de Compostela y alrededores',hours:'Atención: lunes a viernes, de 9:00 a 14:00 y de 16:00 a 18:00',lgA:'aviso-legal.html#es',lgA1:'Aviso legal',lgP:'privacidade.html#es',lgP1:'Privacidad',lgC:'cookies.html#es',seo:'Así te encontrarán en Google →'}};
 class Component extends DCLogic {
   constructor(p){super(p);this.state={lang:null,m:0,ans:[],free:[],typing:false};this.msg='';}
   renderVals(){
@@ -453,7 +451,7 @@ class Component extends DCLogic {
 }
 
 
-__dcStart(Component,{startLang:"gl"});
+__dcStart(Component,{startLang:location.hash==="#es"?"es":"gl"});
 </script>
 </body>
 </html>
