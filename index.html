@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LOIA · Proposta de web nova</title>
+<link rel="icon" href="img/logo-loia.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2FBF6}html{scroll-behavior:smooth}a{color:#17605C}a:hover{color:#0f4643}button{font:inherit;cursor:pointer}
+.se{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.015em}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/45% 41% 59% 55%;transform:translate(0,0) rotate(0)}50%{border-radius:61% 39% 38% 62%/57% 61% 39% 43%;transform:translate(4%,-5%) rotate(12deg)}}
+@keyframes breathe{0%,100%{transform:scale(.86);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes ring{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes popin{from{opacity:0;transform:translateY(14px)}}
+@keyframes pulse{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes feed{from{opacity:0;transform:translateX(-10px)}}
+@keyframes dot{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes flow{to{stroke-dashoffset:-18}}@keyframes ring2{0%{transform:scale(1);opacity:1}70%{transform:scale(1.8);opacity:.25}100%{transform:scale(1);opacity:1}}@keyframes typ{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}@keyframes draw{from{stroke-dashoffset:400}}@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}
+.drw{stroke-dasharray:400;animation:draw 2.4s ease-out}.drw2{stroke-dasharray:400;animation:draw 2.4s ease-out .9s backwards}.drw3{stroke-dasharray:400;animation:draw 2s ease-out 1.6s backwards}.glow{animation:glow 5s ease-in-out infinite}.flt{animation:flt 6s ease-in-out infinite}.flow{stroke-dasharray:3 6;animation:flow 1.6s linear infinite;opacity:.7}.node{transform-box:fill-box;transform-origin:center;animation:ring2 2.4s ease-out infinite}.typ span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#3AB7B1;animation:typ 1s infinite}.typ span:nth-child(2){animation-delay:.15s}.typ span:nth-child(3){animation-delay:.3s}.path{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.blob{animation:morph 18s ease-in-out infinite}.blob2{animation:morph 24s ease-in-out infinite reverse}
+.breathe{animation:breathe 8s ease-in-out infinite}.ring{animation:ring 4s ease-out infinite}
+.tick{animation:tick 40s linear infinite}.pop{animation:popin .5s cubic-bezier(.2,.7,.2,1)}
+.pl{stroke-dasharray:600;animation:pulse 3.5s ease-in-out infinite alternate}.fd{animation:feed .6s ease-out backwards}.dot{animation:dot 2s ease-in-out infinite}
+.chip{transition:transform .2s ease,background .2s ease}.chip:hover{transform:translateY(-2px)}.chip:active{transform:scale(.97)}
+.band{transition:left .5s ease,width .5s ease}
+@supports (animation-timeline: view()){.rv{animation:popin linear both;animation-timeline:view();animation-range:entry 0% entry 35%}.draw{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 60%}@keyframes grow{from{transform:scaleY(0)}}}
+.dock{display:none}@media (max-width:760px){.fab{display:none !important}.dnav{display:none !important}.dock{display:grid !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<template id="tpl">
+<div style="font-family:'Nunito Sans',system-ui,sans-serif;font-size:19px;line-height:1.6;color:#1f2a2a;background:#F2FBF6;overflow-x:clip;position:relative">
+
+<header style="position:sticky;top:0;z-index:20;padding:8px clamp(12px,3vw,28px);background:#ffffff;border-bottom:1px solid #d7e6e3">
+<div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:4px 0">
+<a href="#inicio" aria-label="LOIA"><img src="img/logo-loia.png" alt="LOIA" style="height:30px;width:auto;display:block"></a>
+<nav class="dnav" aria-label="Menú" style="display:flex;gap:4px;font-weight:700;font-size:15px">
+<a href="#dia" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav1}}</a>
+<a href="#familia" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav2}}</a>
+<a href="#axudas" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">{{t.nav3}}</a>
+<a href="#mar" style="text-decoration:none;color:#1f2a2a;padding:10px 14px;border-radius:99px">Mar Ramos</a>
+</nav>
+<div style="display:flex;gap:8px;align-items:center">
+<div role="group" aria-label="Idioma" style="display:flex;background:#F2FBF6;border-radius:99px;padding:3px;font-size:16px">
+<sc-if value="{{isGl}}" hint-placeholder-val="{{true}}"><button aria-pressed="true" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:7px 12px;font-weight:800">GL</button><button onClick="{{toEs}}" aria-pressed="false" style="border:0;background:none;color:#17605C;border-radius:99px;padding:7px 12px;font-weight:700">ES</button></sc-if>
+<sc-if value="{{isEs}}" hint-placeholder-val="{{false}}"><button onClick="{{toGl}}" aria-pressed="false" style="border:0;background:none;color:#17605C;border-radius:99px;padding:7px 12px;font-weight:700">GL</button><button aria-pressed="true" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:7px 12px;font-weight:800">ES</button></sc-if>
+</div>
+<a class="dnav chip" href="#falar" style="display:inline-block;background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:11px 18px;font-weight:800;font-size:15px">{{t.cta}}</a>
+</div>
+</div>
+</header>
+
+<section id="inicio" style="position:relative;min-height:min(calc(100vh - 70px),820px);display:flex;align-items:center;justify-content:center;padding:40px clamp(18px,4vw,40px) 80px;box-sizing:border-box">
+<div aria-hidden="true" class="blob" style="position:absolute;width:min(62vmax,900px);height:min(62vmax,900px);left:-18%;top:-12%;background:radial-gradient(circle at 40% 40%,#3AB7B155,#3AB7B100 70%)"></div>
+<div aria-hidden="true" class="blob2" style="position:absolute;width:min(52vmax,760px);height:min(52vmax,760px);right:-14%;bottom:-20%;background:radial-gradient(circle at 50% 50%,#F4C15240,#F6EDE300 70%)"></div>
+<div style="position:relative;max-width:980px;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div>
+<div style="display:inline-flex;align-items:center;gap:8px;background:#ffffffc7;border-radius:99px;padding:7px 14px;font-size:16px;font-weight:800;color:#17605C"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#2fa36b;display:inline-block"></span>{{t.kicker}}</div>
+<h1 class="se" style="font-size:clamp(44px,7vw,76px);line-height:1.02;font-weight:400;margin:18px 0 18px">{{t.h1a}}<br><em style="color:#17605C">{{t.h1b}}</em></h1>
+<p style="margin:0 0 28px;font-size:clamp(18px,2vw,20px);color:#2f3d3d;max-width:36ch">{{t.sub}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="#falar" class="chip" style="background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:16px 26px;font-weight:800;box-shadow:0 10px 30px #17605C40">{{t.cta}}</a>
+<a href="https://wa.me/34611861189" class="chip" style="background:#ffffffd9;color:#17605C;text-decoration:none;border-radius:99px;padding:16px 24px;font-weight:800">WhatsApp</a>
+</div>
+</div>
+<div style="display:flex;justify-content:center">
+<div style="position:relative;width:min(84vw,420px);aspect-ratio:1">
+<div aria-hidden="true" class="blob" style="position:absolute;inset:6%;background:linear-gradient(140deg,#3AB7B1 0%,#7fd3cc 55%,#d9f1ed 100%);opacity:.9;box-shadow:0 30px 80px #3AB7B155"></div>
+<svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<path class="drw" d="M48 112 L100 66 L152 112 M60 102 V156 H140 V102" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="drw2" d="M88 156 V128 a12 12 0 0 1 24 0 V156" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<rect class="glow" x="118" y="112" width="14" height="14" rx="3" fill="#F4C152"/>
+<path class="drw3" d="M30 176 C70 160 120 186 172 168" fill="none" stroke="#17605C" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+</svg>
+<svg viewBox="0 0 200 200" style="position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible" aria-hidden="true">
+<path class="flow" d="M30 44 C60 50 80 70 100 100" fill="none" stroke="#17605C" stroke-width="1.6" stroke-linecap="round"/>
+<path class="flow" d="M176 92 C150 92 130 98 108 106" fill="none" stroke="#17605C" stroke-width="1.6" stroke-linecap="round" style="animation-delay:-1s"/>
+<path class="flow" d="M52 178 C70 160 86 140 100 116" fill="none" stroke="#17605C" stroke-width="1.6" stroke-linecap="round" style="animation-delay:-2s"/>
+<circle class="node" cx="100" cy="108" r="5" fill="#F4C152"/>
+<circle cx="100" cy="108" r="3" fill="#fff"/>
+</svg>
+<div class="flt" style="position:absolute;z-index:5;left:-2%;top:16%"><a href="#dia" onClick="{{goF1}}" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#ffffffe6;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C22;font-size:16px;font-weight:800;color:#17605C"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f1}} →</a></div>
+<div class="flt" style="position:absolute;z-index:5;right:-4%;top:40%;animation-delay:-2s"><a href="#dia" onClick="{{goF2}}" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#ffffffe6;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C22;font-size:16px;font-weight:800;color:#17605C"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f2}} →</a></div>
+<div class="flt" style="position:absolute;z-index:5;left:8%;bottom:6%;animation-delay:-4s"><a href="#axudas" class="chip" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;background:#17605C;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #17605C33;font-size:16px;font-weight:800;color:#fff"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.f3}} →</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-label="{{t.tickL}}" style="background:#17605C;color:#e4f6f3;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:700;font-size:18px">
+<div class="tick" style="display:inline-flex;gap:40px;padding-right:40px">
+<sc-for list="{{tick2}}" as="x" hint-placeholder-count="12"><span style="display:inline-flex;align-items:center;gap:40px">{{x}}<span aria-hidden="true" style="color:#3AB7B1">●</span></span></sc-for>
+</div>
+</div>
+
+<section id="dia" style="padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px)">
+<div style="max-width:1100px;margin:0 auto">
+<div class="rv" style="max-width:640px;margin-bottom:28px">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.dayK}}</div>
+<h2 class="se" style="font-size:clamp(34px,5vw,56px);font-weight:400;line-height:1.05;margin:8px 0 0">{{t.dayH}}</h2>
+</div>
+<div role="group" aria-label="{{t.dayH}}" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px">
+<sc-if value="{{mo.0.on}}" hint-placeholder-val="{{true}}"><button aria-pressed="true" onClick="{{mo.0.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.0.l}}</button></sc-if><sc-if value="{{mo.0.off}}" hint-placeholder-val="{{false}}"><button aria-pressed="false" onClick="{{mo.0.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.0.l}}</button></sc-if>
+<sc-if value="{{mo.1.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.1.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.1.l}}</button></sc-if><sc-if value="{{mo.1.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.1.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.1.l}}</button></sc-if>
+<sc-if value="{{mo.2.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.2.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.2.l}}</button></sc-if><sc-if value="{{mo.2.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.2.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.2.l}}</button></sc-if>
+<sc-if value="{{mo.3.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.3.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.3.l}}</button></sc-if><sc-if value="{{mo.3.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.3.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.3.l}}</button></sc-if>
+<sc-if value="{{mo.4.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.4.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.4.l}}</button></sc-if><sc-if value="{{mo.4.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.4.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.4.l}}</button></sc-if>
+<sc-if value="{{mo.5.on}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{mo.5.go}}" class="chip" style="border:0;background:#17605C;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{mo.5.l}}</button></sc-if><sc-if value="{{mo.5.off}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{mo.5.go}}" class="chip" style="border:1px solid #bcd6d2;background:#ffffffb3;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:700;font-size:16px">{{mo.5.l}}</button></sc-if>
+</div>
+<div style="background:#ffffffcc;border:1px solid #fff;border-radius:32px;padding:clamp(22px,4vw,44px);box-shadow:0 20px 60px #17605C14;min-height:220px">
+<sc-if value="{{m0}}" hint-placeholder-val="{{true}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.0.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.0.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.0.d}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{m1}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.1.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.1.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.1.d}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{m2}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.2.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.2.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.2.d}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.3.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.3.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.3.d}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{m4}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.4.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.4.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.4.d}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{m5}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:720px">
+<div>
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.ms.5.h}}</div>
+<h3 class="se" style="font-size:clamp(28px,4vw,40px);font-weight:500;line-height:1.1;margin:6px 0 10px">{{t.ms.5.t}}</h3>
+<p style="margin:0;color:#3d4a4a">{{t.ms.5.d}}</p>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="padding:0 clamp(18px,4vw,40px) clamp(64px,9vw,110px)">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px">
+<div class="rv">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.howK}}</div>
+<h2 class="se" style="font-size:clamp(32px,4.5vw,50px);font-weight:400;line-height:1.05;margin:8px 0 14px">{{t.howH}}</h2>
+<p style="margin:0;color:#3d4a4a">{{t.howP}}</p>
+</div>
+<ol style="list-style:none;margin:0;padding:0;position:relative">
+<div aria-hidden="true" class="draw" style="position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:linear-gradient(#3AB7B1,#17605C);transform-origin:top"></div>
+<sc-for list="{{t.steps}}" as="s" hint-placeholder-count="4">
+<li class="rv" style="position:relative;display:flex;gap:18px;padding:0 0 26px">
+<span class="se" style="flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #3AB7B1;display:flex;align-items:center;justify-content:center;font-size:20px;color:#17605C;position:relative">{{s.n}}</span>
+<div><div style="font-weight:800;font-size:19px">{{s.t}}</div><div style="color:#3d4a4a;font-size:16px">{{s.d}}</div></div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="familia" style="position:relative;overflow:hidden;padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px);background:linear-gradient(160deg,#0f3f45 0%,#17605C 55%,#1f7a72 100%);color:#fff">
+<div aria-hidden="true" class="blob" style="position:absolute;width:min(50vmax,720px);height:min(50vmax,720px);right:-15%;top:-25%;background:radial-gradient(circle,#3AB7B160,#3AB7B100 70%)"></div>
+<div style="position:relative;max-width:1000px;margin:0 auto">
+<div class="rv" style="max-width:680px;margin-bottom:28px">
+<span style="background:#F4C152;color:#1f2a2a;border-radius:99px;padding:4px 12px;font-size:16px;font-weight:800">{{t.prop}}</span>
+<h2 class="se" style="font-size:clamp(34px,5vw,52px);font-weight:400;line-height:1.08;margin:14px 0 10px;color:#fff">{{t.famH}}</h2>
+<p style="margin:0;color:#d4efeb;font-size:20px">{{t.famP}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px">
+<div class="rv" style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px #17605C12">
+<span aria-hidden="true" style="flex:none;width:68px;height:68px;border-radius:50%;background:#e2f4f0;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17605C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+<span style="font-size:20px;font-weight:800;line-height:1.35;color:#1f2a2a">{{t.dg0}}</span>
+</div>
+<div class="rv" style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px #17605C12">
+<span aria-hidden="true" style="flex:none;width:68px;height:68px;border-radius:50%;background:#e2f4f0;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17605C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+<span style="font-size:20px;font-weight:800;line-height:1.35;color:#1f2a2a">{{t.dg1}}</span>
+</div>
+<div class="rv" style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px #17605C12">
+<span aria-hidden="true" style="flex:none;width:68px;height:68px;border-radius:50%;background:#e2f4f0;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17605C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+<span style="font-size:20px;font-weight:800;line-height:1.35;color:#1f2a2a">{{t.dg2}}</span>
+</div>
+<div class="rv" style="display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px #17605C12">
+<span aria-hidden="true" style="flex:none;width:68px;height:68px;border-radius:50%;background:#e2f4f0;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#17605C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+<span style="font-size:20px;font-weight:800;line-height:1.35;color:#1f2a2a">{{t.dg3}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="axudas" style="padding:clamp(64px,9vw,120px) clamp(18px,4vw,40px)">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+<div class="rv">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.libK}}</div>
+<h2 class="se" style="font-size:clamp(32px,4.5vw,50px);font-weight:400;line-height:1.05;margin:8px 0 14px">{{t.libH}}</h2>
+<p style="margin:0;color:#3d4a4a">{{t.libP}}</p>
+</div>
+<div class="rv" style="position:relative;background:#fff;border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 20px 60px #17605C14">
+<div style="position:relative;display:flex;flex-direction:column;gap:26px">
+<svg aria-hidden="true" style="position:absolute;left:31px;top:30px;width:4px;height:calc(100% - 120px);overflow:visible" viewBox="0 0 4 100" preserveAspectRatio="none"><line class="path" x1="2" y1="0" x2="2" y2="100" stroke="#3AB7B1" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+<sc-for list="{{t.libSteps}}" as="p" hint-placeholder-count="3"><div style="position:relative;display:flex;gap:16px;align-items:center"><span style="flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(140deg,#3AB7B1,#17605C);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 24px #17605C33">{{p.i}}</span><div><div style="font-weight:800;font-size:20px">{{p.t}}</div><div style="color:#3d4a4a;font-size:17px">{{p.d}}</div></div></div></sc-for>
+<a href="#falar" class="chip" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:15px 24px;font-weight:800;font-size:17px"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.libBtn}}</a>
+<div style="font-size:16px;color:#5b6666">{{t.libNote}}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="mar" style="padding:0 clamp(18px,4vw,40px) clamp(64px,9vw,120px)">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div class="rv" style="position:relative;max-width:440px;width:100%;justify-self:center">
+<div style="position:relative;aspect-ratio:733/890">
+<div style="position:absolute;inset:4% -6% 12% -6%;border-radius:50%;background:radial-gradient(closest-side,#ffffff 0%,#e4f5f0 55%,#F2FBF600 100%)"></div>
+<div class="blob" style="position:absolute;left:10%;right:6%;top:16%;bottom:14%;background:linear-gradient(150deg,#3AB7B1,#7fd3cc 60%,#bfe9e3);opacity:.9"></div>
+<div class="blob2" style="position:absolute;right:-2%;top:8%;width:26%;aspect-ratio:1;background:#F4C152;opacity:.55"></div>
+<img src="img/mar-ramos.png" alt="{{t.marAlt}}" style="position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 30px #17605C22)">
+</div>
+</div>
+<div class="rv">
+<div style="font-size:16px;font-weight:800;color:#17605C;letter-spacing:.04em">{{t.marK}}</div>
+<blockquote class="se" style="margin:10px 0 18px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-style:italic">{{t.marQ}}</blockquote>
+<p style="margin:0 0 6px;font-weight:800">Mar Ramos Fernández</p>
+<p style="margin:0 0 20px;color:#3d4a4a">{{t.marP}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{t.badges}}" as="b" hint-placeholder-count="3"><span style="background:#fff;border-radius:99px;padding:8px 14px;font-size:17px;font-weight:700;color:#17605C;border:1px solid #d7e6e3">{{b}}</span></sc-for>
+</div>
+<p class="se" style="margin:22px 0 0;font-size:16px;color:#3d4a4a"><b style="color:#b07a00">★★★★★</b> 5,0 · {{t.revN}} · <span style="color:#9b2316">{{t.revQ}}</span></p>
+</div>
+</div>
+</section>
+
+<section id="falar" style="position:relative;padding:clamp(64px,9vw,110px) clamp(18px,4vw,40px);background:linear-gradient(180deg,#F2FBF6,#e2f4f0)">
+<div style="max-width:720px;margin:0 auto">
+<div class="rv" style="text-align:center;margin-bottom:26px">
+<h2 class="se" style="font-size:clamp(34px,5vw,54px);font-weight:400;line-height:1.05;margin:0 0 10px">{{t.ctH}}</h2>
+<p style="margin:0;color:#3d4a4a">{{t.ctP}}</p>
+</div>
+<div style="background:#fff;border-radius:30px;padding:clamp(16px,3vw,26px);box-shadow:0 24px 70px #17605C1f;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef3f2"><span style="width:40px;height:40px;border-radius:50%;background:#3AB7B1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">MR</span><div style="line-height:1.2"><b>Mar Ramos · LOIA</b><div style="font-size:17px;color:#2f7d57;display:flex;align-items:center;gap:6px"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:#2fa36b;display:inline-block"></span>{{t.online}}</div></div></div>
+<sc-for list="{{log}}" as="x" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:10px"><div style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{x.b}}</div><div style="margin-left:auto;width:fit-content;max-width:85%;background:#17605C;color:#fff;border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:17px">{{x.u}}</div></div></sc-for>
+<sc-if value="{{asking}}" hint-placeholder-val="{{true}}">
+<div class="pop" style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{curQ}}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.go}}" class="chip pop" style="border:1.5px solid #17605C;background:#fff;color:#17605C;border-radius:99px;padding:12px 18px;font-weight:800;font-size:16px">{{o.l}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{atPhone}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="max-width:85%;width:fit-content;background:#d9f2e4;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px"><b>{{resH}}</b> {{resT}}</div>
+<div class="pop" style="max-width:85%;width:fit-content;background:#F2FBF6;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{t.c3}}</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:17px">{{t.tel}}<input type="tel" autocomplete="tel" style="font:inherit;font-size:18px;padding:14px 16px;border:1px solid #9fb3b0;border-radius:14px"></label>
+<button type="button" onClick="{{send}}" class="chip" style="width:100%;background:#17605C;color:#fff;border:0;border-radius:99px;padding:16px;font-weight:800;font-size:18px">{{t.send}}</button>
+</sc-if>
+<sc-if value="{{sentV}}" hint-placeholder-val="{{false}}"><div class="pop" style="max-width:85%;width:fit-content;background:#d9f2e4;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px">{{t.c4}}</div></sc-if>
+<sc-if value="{{started}}" hint-placeholder-val="{{false}}"><button onClick="{{reset}}" style="align-self:center;background:none;border:0;color:#17605C;font-weight:700;text-decoration:underline;font-size:16px">{{t.again}}</button></sc-if>
+</div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+<a href="tel:+34611861189" class="chip" style="background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:14px 22px;font-weight:800">{{t.call}}</a>
+<a href="https://wa.me/34611861189" class="chip" style="background:#fff;color:#17605C;text-decoration:none;border-radius:99px;padding:14px 22px;font-weight:800">WhatsApp</a>
+</div>
+</div>
+</section>
+
+<footer style="background:#0f3f45;color:#cfe6e2;font-size:17px;padding:40px clamp(18px,4vw,40px) 110px">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px">
+<div><div style="font-weight:800;color:#fff;font-size:17px">{{t.brand}}</div><div>Rúa da República Checa, 40<br>Santiago de Compostela<br><a href="tel:+34611861189" style="color:#F4C152">{{t.call}}</a> · <a href="mailto:info@loiasaf.com" style="color:#F4C152">info@loiasaf.com</a></div></div>
+<div><div style="font-weight:800;color:#fff">{{t.priceK}}</div><div>{{t.price}}<br>{{t.zone}}<br>{{t.hours}}</div></div>
+<div><div style="font-weight:800;color:#fff">LOIA</div><div>{{t.legal}}</div><a href="busquedas.html" style="display:inline-block;margin-top:12px;background:#F4C152;color:#1f2a2a;text-decoration:none;font-weight:800;border-radius:99px;padding:10px 16px">{{t.seo}}</a></div>
+</div>
+</footer>
+
+<div class="fab" style="position:sticky;bottom:22px;z-index:21;display:flex;justify-content:flex-end;padding:0 22px;height:0;overflow:visible;pointer-events:none">
+<a href="#falar" class="chip" style="pointer-events:auto;transform:translateY(-100%);display:inline-flex;align-items:center;gap:10px;background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:16px 24px;font-weight:800;font-size:17px;box-shadow:0 14px 34px #17605C55"><span class="dot" style="width:10px;height:10px;border-radius:50%;background:#F4C152;display:inline-block"></span>{{t.info}}</a>
+</div>
+<div class="dock" style="position:sticky;bottom:10px;z-index:21;margin:0 10px;grid-template-columns:1fr 1fr 1.3fr;gap:6px;padding:6px;background:#ffffffcc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;box-shadow:0 10px 30px #0f3f4530">
+<a href="tel:+34611861189" style="background:#F4C152;color:#1f2a2a;text-decoration:none;border-radius:99px;padding:13px 6px;font-weight:800;text-align:center;font-size:15px">{{t.call}}</a>
+<a href="https://wa.me/34611861189" style="background:#e4f4f1;color:#17605C;text-decoration:none;border-radius:99px;padding:13px 6px;font-weight:800;text-align:center;font-size:15px">WhatsApp</a>
+<a href="#falar" style="background:#17605C;color:#fff;text-decoration:none;border-radius:99px;padding:13px 6px;font-weight:800;text-align:center;font-size:15px">{{t.visit}}</a>
+</div>
+</div>
+</template>
+<div id="app"></div>
+
+<script>
+(function(){
+var root=document.getElementById('app'),tpl=document.getElementById('tpl'),comp;
+window.DCLogic=function(p){this.props=p||{};this.state={};};
+DCLogic.prototype.setState=function(o){Object.assign(this.state,o);render();};
+function get(sc,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;var a=p.split('.'),v=sc[a[0]];for(var i=1;i<a.length&&v!=null;i++)v=v[a[i]];return v;}
+var H=/\{\{([^}]+)\}\}/g;
+function sub(s,sc){return s.replace(H,function(_,p){var v=get(sc,p);return v==null?'':String(v);});}
+function one(s){var m=/^\s*\{\{([^}]+)\}\}\s*$/.exec(s);return m?m[1]:null;}
+function proc(n,sc,out){
+ if(n.nodeType===3){out.push(document.createTextNode(sub(n.nodeValue,sc)));return;}
+ if(n.nodeType!==1)return;
+ var tag=n.tagName.toLowerCase();
+ if(tag==='sc-if'){if(get(sc,one(n.getAttribute('value'))))kids(n,sc,out);return;}
+ if(tag==='sc-for'){var arr=get(sc,one(n.getAttribute('list')))||[],as=n.getAttribute('as')||'item';arr.forEach(function(it,i){var s2=Object.create(sc);s2[as]=it;s2.index=i;kids(n,s2,out);});return;}
+ var e=n.namespaceURI==='http://www.w3.org/2000/svg'?document.createElementNS(n.namespaceURI,n.tagName):document.createElement(tag);
+ for(var i=0;i<n.attributes.length;i++){var a=n.attributes[i],nm=a.name;if(nm.indexOf('hint-')===0)continue;
+  if(/^on/i.test(nm)){var f=one(a.value);if(f){var fn=get(sc,f);if(typeof fn==='function')e.addEventListener(nm.slice(2).toLowerCase(),fn);continue;}}
+  e.setAttribute(nm,sub(a.value,sc));}
+ var src=tag==='template'?n.content:n;var o=[];kids(src,sc,o);o.forEach(function(c){e.appendChild(c);});out.push(e);}
+function kids(n,sc,out){for(var c=n.firstChild;c;c=c.nextSibling)proc(c,sc,out);}
+function render(){var v=comp.renderVals?comp.renderVals():{};var y=window.scrollY;var o=[];kids(tpl.content,v,o);root.replaceChildren.apply(root,o);if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);}
+window.__dcStart=function(C,props){comp=new C(props);render();};
+})();
+</script>
+
+<script>
+
+
+const L={
+gl:{nav1:'O día',nav2:'Móbil',nav3:'Axudas',cta:'Pedir visita',visit:'Pedir visita',call:'Chamar',brand:'LOIA · Axuda no fogar',
+kicker:'Axuda no fogar en Santiago de Compostela',h1a:'Coidar con calma.',h1b:'Na túa casa.',
+sub:'Mar Ramos, traballadora social, coordina cada caso para que o teu familiar estea ben atendido e ti esteas tranquilo.',
+f1:'Coidado persoal',f2:'Noites e hospital',f3:'Libranza SAF tramitada',tickL:'Por que LOIA',
+tick:['Unha persoa de referencia','Traballadora social á fronte','Noites e hospital','Libranza SAF tramitada','Reserva en liña','En galego e castelán'],
+dayK:'O TEU DÍA, COIDADO',dayH:'Que necesita hoxe o teu familiar?',
+mo:['Mañá','Tarde','Noite','Hospital','Fogar','Respiro'],
+ms:[{h:'Pola mañá · [HORARIO]',t:'Erguerse con axuda',d:'Aseo, vestirse, almorzo e a medicación á súa hora. Sempre que se poida, coa mesma coidadora.'},
+{h:'Pola tarde · [HORARIO]',t:'Compañía e paseo',d:'Paseos, recados, citas médicas e un rato de conversa. Tamén axuda co móbil e as videochamadas.'},
+{h:'Pola noite · [HORARIO]',t:'Noites tranquilas',d:'Unha coidadora queda na casa para que ninguén estea só e ti poidas durmir.'},
+{h:'Durante o ingreso · [HORARIO]',t:'Acompañamento no hospital',d:'Estamos á beira da cama durante o ingreso e na volta á casa despois da alta.'},
+{h:'Cando mellor che veña',t:'A casa en marcha',d:'Limpeza, roupa, compra e comidas adaptadas.'},
+{h:'Unhas horas ou uns días',t:'Tempo para ti',d:'Cubrimos á persoa que coida cada día para que poida descansar sen preocupacións.'}],
+howK:'COMO COMEZAMOS',howH:'Catro pasos, sen papelame que te agobie',howP:'Desde a primeira chamada tes unha persoa de referencia: Mar Ramos.',
+steps:[{n:'1',t:'Chamas ou escribes',d:'Cóntasnos que pasa. Sen compromiso.'},{n:'2',t:'Visita na casa',d:'Mar Ramos coñece ao teu familiar e valora que precisa.'},{n:'3',t:'Plan a medida',d:'Horarios, tarefas e coidadora axeitada.'},{n:'4',t:'Seguimento',d:'Revisamos o plan e respondemos sempre que nos necesites.'}],
+prop:'Proposta',famH:'Máis fácil, desde o teu móbil',famP:'Sen aplicacións nin contrasinais. Só o que xa usas cada día.',dg0:'Pide a visita de valoración desde o móbil.',dg1:'Fálanos por WhatsApp. Respondemos nós, non unha máquina.',dg2:'Recibe as facturas no teu correo electrónico.',dg3:'Facemos contigo os trámites da libranza.',
+bm:'Mañá',bt:'Tarde',bn:'Noite',libK:'AXUDAS PÚBLICAS',libH:'Podes pagar o servizo coa libranza?',libP:'Coa libranza vinculada ao SAF, a Xunta paga parte do servizo. Estes son os pasos, e nós acompañámoste en todos.',libSteps:[{i:'1',t:'Grao de dependencia',d:'A Xunta valora a situación da persoa.'},{i:'2',t:'PIA con libranza SAF',d:'O plan de atención inclúe a axuda para o servizo.'},{i:'3',t:'LOIA coida na casa',d:'Tramitámolo contigo e comezamos.'}],libBtn:'Compróbao en 1 minuto',
+q1:'Tes recoñecido un grao de dependencia?',q2:'Xa tes o teu PIA (plan de atención)?',yes:'Si',no:'Non',
+r0:'Responde ás dúas preguntas para ver o resultado.',r1h:'Bo sinal.',r1:'Probablemente podes usala. Nós tramitámola contigo.',r2h:'Vas por bo camiño.',r2:'Falta o PIA. Axudámosche a pedilo para incluír a libranza.',r3h:'Comezamos polo principio.',r3:'Acompañámoste a solicitar a dependencia e, mentres, podemos coidar de forma privada.',
+libNote:'[CONFIRMAR CON MAR RAMOS: requisitos e acreditación de LOIA]',
+marK:'QUEN ESTÁ DETRÁS',marQ:'«Cada familia merece unha persoa que coñeza o seu caso e lle colla o teléfono.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de exemplo · aquí irá Mar Ramos',
+marP:'Traballadora social con experiencia coordinando servizos de axuda no fogar. Creou LOIA para coidar con nome e apelidos. [Texto para validar con Mar Ramos]',
+badges:['Traballadora social','Entrevista en El Correo Gallego, 2025','Galego e castelán'],revN:'valoración en Google',revQ:'[pegar o texto literal das recensións de Google]',info:'Pide información',
+ctH:'Falemos agora',ctP:'Catro preguntas rápidas, como nun WhatsApp, e chamámoste nós.',chat:[{q:'Ola! Son Mar Ramos. Para comezar: a persoa que necesita axuda ten recoñecido un grao de dependencia?',o:['Si','Non','Non o sei']},{q:'E xa ten o PIA (plan de atención) coa libranza SAF?',o:['Si','Non','Estamos niso']},{q:'Grazas. Para quen buscas axuda?',o:['Meu pai ou miña nai','Para min','Outra persoa']},{q:'Cando che vén mellor que te chamemos?',o:['Pola mañá','Ao mediodía','Pola tarde']}],online:'Respondemos por WhatsApp',
+c1:'Ola! Son Mar Ramos. Para quen buscas axuda?',who:['Meu pai ou miña nai','Para min','Outra persoa'],
+c2:'Grazas. Cando che vén mellor que te chamemos?',when:['Pola mañá','Ao mediodía','Pola tarde'],
+c3:'Perfecto. Déixanos o teu teléfono:',tel:'Teléfono',send:'Quero que me chamedes',c4:'Feito! Chamámoste axiña. [Prazo: confirmar]',again:'Comezar de novo',
+priceK:'Prezo e zona',price:'Desde [TARIFA] €/hora',zone:'Só no Concello de Santiago de Compostela',hours:'[HORARIO: CONFIRMAR]',legal:'Aviso legal · Privacidade · Cookies · Accesibilidade',seo:'Así te atoparán en Google →'},
+es:{nav1:'El día',nav2:'Móvil',nav3:'Ayudas',cta:'Pedir visita',visit:'Pedir visita',call:'Llamar',brand:'LOIA · Ayuda a domicilio',
+kicker:'Ayuda a domicilio en Santiago de Compostela',h1a:'Cuidar con calma.',h1b:'En tu casa.',
+sub:'Mar Ramos, trabajadora social, coordina cada caso para que tu familiar esté bien atendido y tú estés tranquilo.',
+f1:'Cuidado personal',f2:'Noches y hospital',f3:'Libranza SAF tramitada',tickL:'Por qué LOIA',
+tick:['Una persona de referencia','Trabajadora social al frente','Noches y hospital','Libranza SAF tramitada','Reserva online','En gallego y castellano'],
+dayK:'TU DÍA, CUIDADO',dayH:'¿Qué necesita hoy tu familiar?',
+mo:['Mañana','Tarde','Noche','Hospital','Hogar','Respiro'],
+ms:[{h:'Por la mañana · [HORARIO]',t:'Levantarse con ayuda',d:'Aseo, vestirse, desayuno y la medicación a su hora. Siempre que se pueda, con la misma cuidadora.'},
+{h:'Por la tarde · [HORARIO]',t:'Compañía y paseo',d:'Paseos, recados, citas médicas y un rato de charla. También ayuda con el móvil y las videollamadas.'},
+{h:'Por la noche · [HORARIO]',t:'Noches tranquilas',d:'Una cuidadora se queda en casa para que nadie esté solo y tú puedas dormir.'},
+{h:'Durante el ingreso · [HORARIO]',t:'Acompañamiento en el hospital',d:'Estamos junto a la cama durante el ingreso y en la vuelta a casa tras el alta.'},
+{h:'Cuando mejor te venga',t:'La casa en marcha',d:'Limpieza, ropa, compra y comidas adaptadas.'},
+{h:'Unas horas o unos días',t:'Tiempo para ti',d:'Cubrimos a quien cuida cada día para que pueda descansar sin preocupaciones.'}],
+howK:'CÓMO EMPEZAMOS',howH:'Cuatro pasos, sin papeleo que te agobie',howP:'Desde la primera llamada tienes una persona de referencia: Mar Ramos.',
+steps:[{n:'1',t:'Llamas o escribes',d:'Nos cuentas qué pasa. Sin compromiso.'},{n:'2',t:'Visita en casa',d:'Mar Ramos conoce a tu familiar y valora qué necesita.'},{n:'3',t:'Plan a medida',d:'Horarios, tareas y la cuidadora adecuada.'},{n:'4',t:'Seguimiento',d:'Revisamos el plan y respondemos siempre que nos necesites.'}],
+prop:'Propuesta',famH:'Más fácil, desde tu móvil',famP:'Sin aplicaciones ni contraseñas. Solo lo que ya usas cada día.',dg0:'Pide la visita de valoración desde el móvil.',dg1:'Háblanos por WhatsApp. Respondemos nosotras, no una máquina.',dg2:'Recibe las facturas en tu correo electrónico.',dg3:'Hacemos contigo los trámites de la libranza.',
+bm:'Mañana',bt:'Tarde',bn:'Noche',libK:'AYUDAS PÚBLICAS',libH:'¿Puedes pagar el servicio con la libranza?',libP:'Con la libranza vinculada al SAF, la Xunta paga parte del servicio. Estos son los pasos, y te acompañamos en todos.',libSteps:[{i:'1',t:'Grado de dependencia',d:'La Xunta valora la situación de la persona.'},{i:'2',t:'PIA con libranza SAF',d:'El plan de atención incluye la ayuda para el servicio.'},{i:'3',t:'LOIA cuida en casa',d:'Lo tramitamos contigo y empezamos.'}],libBtn:'Compruébalo en 1 minuto',
+q1:'¿Tienes reconocido un grado de dependencia?',q2:'¿Ya tienes tu PIA (plan de atención)?',yes:'Sí',no:'No',
+r0:'Responde a las dos preguntas para ver el resultado.',r1h:'Buena señal.',r1:'Probablemente puedes usarla. Nosotras la tramitamos contigo.',r2h:'Vas por buen camino.',r2:'Falta el PIA. Te ayudamos a pedirlo para incluir la libranza.',r3h:'Empezamos por el principio.',r3:'Te acompañamos a solicitar la dependencia y, mientras, podemos cuidar de forma privada.',
+libNote:'[CONFIRMAR CON MAR RAMOS: requisitos y acreditación de LOIA]',
+marK:'QUIÉN ESTÁ DETRÁS',marQ:'«Cada familia merece una persona que conozca su caso y le coja el teléfono.»',marAlt:'Mar Ramos, fundadora de LOIA',exPhoto:'Foto de ejemplo · aquí irá Mar Ramos',
+marP:'Trabajadora social con experiencia coordinando servicios de ayuda a domicilio. Creó LOIA para cuidar con nombre y apellidos. [Texto para validar con Mar Ramos]',
+badges:['Trabajadora social','Entrevista en El Correo Gallego, 2025','Gallego y castellano'],revN:'valoración en Google',revQ:'[pegar el texto literal de las reseñas de Google]',info:'Pide información',
+ctH:'Hablemos ahora',ctP:'Cuatro preguntas rápidas, como en un WhatsApp, y te llamamos nosotras.',chat:[{q:'¡Hola! Soy Mar Ramos. Para empezar: ¿la persona que necesita ayuda tiene reconocido un grado de dependencia?',o:['Sí','No','No lo sé']},{q:'¿Y ya tiene el PIA (plan de atención) con la libranza SAF?',o:['Sí','No','Estamos en ello']},{q:'Gracias. ¿Para quién buscas ayuda?',o:['Mi padre o mi madre','Para mí','Otra persona']},{q:'¿Cuándo te viene mejor que te llamemos?',o:['Por la mañana','A mediodía','Por la tarde']}],online:'Respondemos por WhatsApp',
+c1:'¡Hola! Soy Mar Ramos. ¿Para quién buscas ayuda?',who:['Mi padre o mi madre','Para mí','Otra persona'],
+c2:'Gracias. ¿Cuándo te viene mejor que te llamemos?',when:['Por la mañana','A mediodía','Por la tarde'],
+c3:'Perfecto. Déjanos tu teléfono:',tel:'Teléfono',send:'Quiero que me llaméis',c4:'¡Hecho! Te llamamos enseguida. [Plazo: confirmar]',again:'Empezar de nuevo',
+priceK:'Precio y zona',price:'Desde [TARIFA] €/hora',zone:'Solo en el Concello de Santiago de Compostela',hours:'[HORARIO: CONFIRMAR]',legal:'Aviso legal · Privacidad · Cookies · Accesibilidad',seo:'Así te encontrarán en Google →'}};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={lang:null,m:0,ans:[],sent:false};}
+  renderVals(){
+    const lang=this.state.lang||this.props.startLang||'gl';const t=L[lang];const s=this.state;
+    const v={t,isGl:lang==='gl',isEs:lang==='es',toGl:()=>this.setState({lang:'gl'}),toEs:()=>this.setState({lang:'es'}),
+      tick2:t.tick.concat(t.tick),
+      mo:t.mo.map((l,i)=>({l,on:s.m===i,off:s.m!==i,go:()=>this.setState({m:i})}))};
+    for(let i=0;i<6;i++) v['m'+i]=s.m===i;
+    const C=t.chat,ans=s.ans,n=ans.length;
+    v.log=ans.map((k,i)=>({b:C[i].q,u:C[i].o[k]}));
+    v.asking=n<C.length;v.curQ=v.asking?C[n].q:'';
+    v.opts=v.asking?C[n].o.map((l,k)=>({l,go:()=>this.setState({ans:ans.concat([k])})})):[];
+    v.atPhone=n>=C.length&&!s.sent;v.sentV=s.sent;v.started=n>0;
+    const r=n>=2?(ans[0]===0&&ans[1]===0?1:(ans[0]===0?2:3)):1;
+    v.resH=t['r'+r+'h'];v.resT=t['r'+r];
+    v.send=()=>this.setState({sent:true});v.goF1=()=>this.setState({m:0});v.goF2=()=>this.setState({m:2});v.reset=()=>this.setState({ans:[],sent:false});
+    return v;
+  }
+}
+
+
+__dcStart(Component,{startLang:"gl"});
+</script>
+</body>
+</html>
