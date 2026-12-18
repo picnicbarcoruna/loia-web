@@ -1,3 +1,5 @@
 #!/bin/bash
 # Vuelve a la web antigua
-ln -sfn "$(cat ~/copias/www-enlace-antes.txt)" ~/www && ls -la ~/www && echo VUELTA-OK
+set -e
+cd ~/source
+[ -d public-antigua ] && rm -rf public-fallida && mv public public-fallida && mv public-antigua public && echo VUELTA-OK
